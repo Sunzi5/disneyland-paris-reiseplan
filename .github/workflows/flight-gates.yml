@@ -1,0 +1,52 @@
+name: Refresh flight gates
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/flight-gates.yml
+      - .github/scripts/update-flight-gates.mjs
+      - paris-and-disney/flight-data.mjs
+  schedule:
+    # UTC, every 10 minutes during the two departure windows in January.
+    - cron: '2-59/10 9-23 5 1 *'
+    - cron: '2-59/10 0-15 6 1 *'
+    - cron: '2-59/10 3-23 9 1 *'
+    - cron: '2-59/10 0-9 10 1 *'
+
+permissions:
+  contents: write
+
+concurrency: flight-gate-feed
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v6
+      - name: Save Vienna Airport gates to data branch
+        shell: bash
+        run: |
+          snapshot="$RUNNER_TEMP/flight-gates.json"
+          node .github/scripts/update-flight-gates.mjs "$snapshot"
+          test -s "$snapshot" || exit 0
+
+          branch=flight-gates
+          worktree="$RUNNER_TEMP/flight-gates"
+          git worktree add --detach "$worktree" HEAD
+          if git ls-remote --exit-code origin "refs/heads/$branch" >/dev/null; then
+            git fetch --no-tags origin "refs/heads/$branch"
+            git -C "$worktree" switch --detach FETCH_HEAD
+          else
+            git -C "$worktree" switch --orphan "$branch"
+          fi
+
+          cp "$snapshot" "$worktree/flight-gates.json"
+          git -C "$worktree" config user.name "github-actions[bot]"
+          git -C "$worktree" config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git -C "$worktree" add flight-gates.json
+          git -C "$worktree" commit -m "Update Vienna departure gates"
+          revision=$(git -C "$worktree" rev-parse HEAD)
+          git push origin "$revision:refs/heads/$branch"

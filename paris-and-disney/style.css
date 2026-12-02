@@ -278,6 +278,14 @@ button { cursor: pointer; }
 .flight-details { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 9px 12px; margin: 13px 0; }
 .flight-details dt { color: var(--muted); font-size: .78rem; }
 .flight-details dd { margin: 2px 0 0; font-size: .9rem; font-weight: 690; line-height: 1.35; }
+.flight-gate { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 12px; margin: 1px 0 11px; border: 1px solid #dfc3cb; border-radius: 4px; background: #f7ede8; }
+.flight-gate .eyebrow { margin: 0 0 3px; color: var(--wine); font-size: .73rem; }
+.gate-value { display: block; font-size: .91rem; font-weight: 730; }
+.gate-value[data-published="true"] { color: var(--wine); font-size: 1.32rem; line-height: 1.2; }
+.gate-checked { display: block; margin-top: 3px; color: var(--muted); font-size: .8rem; }
+.gate-refresh { padding: 6px 8px; border: 1px solid #d5bdc7; border-radius: 4px; background: var(--ivory); color: var(--wine); font-size: .8rem; font-weight: 710; }
+.gate-refresh:hover { background: var(--rose-paper); }
+.gate-refresh:disabled { opacity: .7; cursor: wait; }
 .flight-note { margin: 3px 0 10px; padding: 9px; border-radius: 3px; background: #f6ebe5; color: var(--ink); font-size: .88rem; line-height: 1.45; }
 .detail-link { display: inline-block; align-self: start; margin-top: auto; color: var(--wine); font-size: .88rem; font-weight: 700; text-underline-offset: 3px; }
 .flight-meta { margin: 13px 0 0; color: var(--muted); font-size: .88rem; line-height: 1.5; }

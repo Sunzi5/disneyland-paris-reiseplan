@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="./vendor/leaflet/leaflet.css">
   <link rel="stylesheet" href="./style.css">
   <script type="module" src="./site.js"></script>
+  <script type="module" src="./flight-status.js"></script>
   <script defer src="./vendor/leaflet/leaflet.js"></script>
   <script type="module" src="./trip-map.js"></script>
 </head>
@@ -154,48 +155,39 @@
           <p>Flüge, Unterkunft und Transfers</p>
         </div>
       </div>
-      <div class="flight-grid">
+      <div class="flight-grid" id="flight-grid"></div>
+      <template id="flight-card">
         <article class="flight-card">
           <div class="flight-card-top">
-            <h3 class="eyebrow">Hinflug · Mi, 6. Januar 2027</h3>
-            <span class="flight-number" aria-label="Voraussichtliche Flugnummer AF 1139">AF 1139</span>
+            <h3 class="eyebrow"><time></time></h3>
+            <span class="flight-number"></span>
           </div>
           <div class="flight-legs">
-            <div><p>Wien <abbr title="Flughafen Wien-Schwechat">VIE</abbr></p><time datetime="2027-01-06T12:55:00+01:00">12:55</time><small>Terminal 1</small></div>
+            <div><p>Wien <abbr title="Flughafen Wien-Schwechat">VIE</abbr></p><time data-flight-time="departure"></time><small>Terminal 1</small></div>
             <svg class="icon" aria-label="nach" role="img"><use href="#icon-plane"/></svg>
-            <div><p>Paris <abbr title="Paris–Charles de Gaulle">CDG</abbr></p><time datetime="2027-01-06T15:10:00+01:00">15:10</time><small>Terminal 2F</small></div>
+            <div><p>Paris <abbr title="Paris–Charles de Gaulle">CDG</abbr></p><time data-flight-time="arrival"></time><small>Terminal 2F</small></div>
           </div>
           <dl class="flight-details">
-            <div><dt>Fluggesellschaft</dt><dd>Voraussichtlich Air France</dd></div>
+            <div><dt>Fluggesellschaft</dt><dd>Air France</dd></div>
             <div><dt>Flugzeugtyp</dt><dd>Airbus A220-300 laut Flugplan</dd></div>
-            <div><dt>Dauer</dt><dd>2 Std. 15 Min. · Direktflug</dd></div>
+            <div><dt>Dauer</dt><dd data-flight-duration></dd></div>
             <div><dt>Check-in Wien</dt><dd>Derzeit Schalter 151–162</dd></div>
           </dl>
-          <p class="flight-note">Oben stehen die Zeiten aus dem PDF. Für Mittwoch, 6. Januar, listet der öffentliche Flugplan für AF 1139 <strong>12:50–15:05</strong>. Bitte mit der Buchung abgleichen.</p>
-          <a class="detail-link" href="https://www.flight.info/AF1139">Öffentlicher Flugplan AF 1139</a>
-        </article>
-        <article class="flight-card">
-          <div class="flight-card-top">
-            <h3 class="eyebrow">Rückflug · So, 10. Januar 2027</h3>
-            <span class="flight-number" aria-label="Voraussichtliche Flugnummer AF 1238">AF 1238</span>
+          <div class="flight-gate">
+            <div>
+              <p class="eyebrow">Abfluggate in Wien</p>
+              <output class="gate-value">Gate wird vor dem Abflug geprüft</output>
+              <small class="gate-checked" hidden></small>
+            </div>
+            <button type="button" class="gate-refresh" hidden>Jetzt prüfen</button>
           </div>
-          <div class="flight-legs">
-            <div><p>Paris <abbr title="Paris–Charles de Gaulle">CDG</abbr></p><time datetime="2027-01-10T20:55:00+01:00">20:55</time><small>Terminal 2F</small></div>
-            <svg class="icon" aria-label="nach" role="img"><use href="#icon-plane"/></svg>
-            <div><p>Wien <abbr title="Flughafen Wien-Schwechat">VIE</abbr></p><time datetime="2027-01-10T22:55:00+01:00">22:55</time><small>Terminal 1 laut Streckenplan</small></div>
-          </div>
-          <dl class="flight-details">
-            <div><dt>Fluggesellschaft</dt><dd>Voraussichtlich Air France</dd></div>
-            <div><dt>Flugzeugtyp</dt><dd>Typischerweise Airbus A220-300</dd></div>
-            <div><dt>Dauer</dt><dd>2 Std. laut PDF · Direktflug</dd></div>
-            <div><dt>Abfahrt Richtung CDG</dt><dd>18:00 Uhr ab Paris laut Reiseplan</dd></div>
-          </dl>
-          <p class="flight-note">20:55–22:55 stammt aus dem PDF. AF 1238 fliegt diese Strecke am Abend. Die genaue Uhrzeit und der Flugzeugtyp für den 10. Januar sind hier noch unbestätigt.</p>
-          <a class="detail-link" href="https://www.flight.info/AF1238">Öffentlicher Flugplan AF 1238</a>
+          <a class="detail-link"></a>
         </article>
-      </div>
-      <p class="flight-meta">Stand <time datetime="2026-12-02">2. Dezember 2026</time>. Alle Zeiten sind Ortszeit (MEZ). Flugnummern und Terminals sind dem öffentlichen Flugplan zugeordnet. Die gebuchte Verbindung, das Gate und mögliche Änderungen stehen in der Buchung und auf der Bordkarte.</p>
+      </template>
+      <p class="flight-note">AF 1139 und AF 1239 fliegen beide von Wien nach Paris. Die Flugnummer für die Rückreise von Paris nach Wien ist noch offen.</p>
+      <p class="flight-meta">Flugplanzeiten in MEZ. Ab 26 Stunden vor Abflug wird die Wiener Abflugtafel im 10-Minuten-Takt abgefragt. Die geöffnete Seite aktualisiert die Anzeige alle 2 Minuten.</p>
       <ul class="travel-links" aria-label="Flugstatus, Flugzeug und Flughafenpläne">
+        <li><a href="https://viennaairport.com/departures">Live-Abflugtafel Wien</a></li>
         <li><a href="https://wwws.airfrance.at/en/flight-status">Air France Flugstatus</a></li>
         <li><a href="https://maps.viennaairport.com/apps/index.html?key=115000C6111&amp;rel=de">Flughafenplan Wien</a></li>
         <li><a href="https://www.parisaeroport.fr/docs/default-source/passager-fichiers/plans/terminal_2f-2g.pdf">Terminalplan CDG 2F (PDF)</a></li>
@@ -217,7 +209,7 @@
         </article>
         <article class="ticket">
           <svg class="icon ticket-icon" aria-hidden="true"><use href="#icon-return"/></svg>
-          <h3 class="eyebrow">Heimreise am Sonntag</h3>
+          <h3 class="eyebrow">Transfer zum Flughafen</h3>
           <p><a href="https://www.bonjour-ratp.fr/aeroports/roissy-charles-de-gaulle/acces/rer/">Mit dem RER B zum CDG</a></p>
           <span>Ab Châtelet–Les Halles Richtung Aéroport Charles de Gaulle 2–TGV. Von dort rund 10 Min. zu Terminal 2F.</span>
         </article>

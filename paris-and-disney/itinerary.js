@@ -1,11 +1,15 @@
-// The itinerary follows the travel plan, including tentative stops and local times.
+import { flights } from './flight-data.mjs';
+
+const [initialFlight, secondFlight] = flights;
+
+// The itinerary follows the travel plan, with flight times from the published schedule.
 export const days = [
   {
     date: '06.01.', iso: '2027-01-06', weekday: 'Mittwoch', title: 'Anreise', icon: 'plane',
     stops: [
       ['Abfahrt Linz', '', '09:00'],
-      ['Abflug Wien', '', '12:55'],
-      ['Ankunft Paris Charles de Gaulle', 'Flughafen CDG', '15:10'],
+      ['Abflug Wien', 'Air France AF 1139 · Terminal 1', initialFlight.departure],
+      ['Ankunft Paris Charles de Gaulle', 'Flughafen CDG · Terminal 2F', initialFlight.arrival],
       ['Fahrt zur Unterkunft', 'Direkt per TGV ab CDG 2 bis Marne-la-Vallée–Chessy ist eine Option. Von dort weiter nach Serris. Shuttle oder Taxi sind Alternativen.'],
       ['Abend in Disney Village', 'Ausruhen oder eventuell essen gehen und durch Disney Village schlendern. Kein Parkticket nötig.']
     ]
@@ -44,17 +48,16 @@ export const days = [
     ]
   },
   {
-    date: '10.01.', iso: '2027-01-10', weekday: 'Sonntag', title: 'Paris und Heimreise', icon: 'plane',
+    date: '10.01.', iso: '2027-01-10', weekday: 'Sonntag', title: 'Paris am Sonntag', icon: 'plane',
     stops: [
+      ['AF 1239 · Abflug Wien', 'Flugplan für Wien nach Paris · Terminal 1', secondFlight.departure],
+      ['AF 1239 · Ankunft Paris', 'Flugplan für Paris–Charles de Gaulle · Terminal 2F', secondFlight.arrival],
       ['Frühstück und Fahrt nach Paris', 'RER A ab Val d’Europe nach Châtelet–Les Halles. City Locker liegt in der 82 Rue des Gravilliers.', '', {
         label: 'City Locker Châtelet',
         url: 'https://www.citylocker.paris/en/luggage-storage-in-paris/2-chatelet-luggage-locker.html'
       }],
       ['Opéra Garnier und Galeries Lafayette', 'Bummeln, die Aussicht von der Dachterrasse genießen und Mittag essen. Eventuell weitere Stopps (Schneckenmarkt?).'],
-      ['Abfahrt Paris', 'Gepäck abholen. Ab Châtelet–Les Halles mit dem RER B Richtung Aéroport Charles de Gaulle 2–TGV fahren.', '18:00'],
-      ['Abflug Paris Charles de Gaulle', 'Flughafen CDG', '20:55'],
-      ['Ankunft Wien', '', '22:55'],
-      ['Ankunft Linz', 'In der Nacht auf Montag, 11. Januar.', 'ca. 01:45']
+      ['Gepäck wieder abholen', 'Die Flugnummer für den Rückflug von Paris nach Wien ist noch offen.']
     ]
   }
 ];
