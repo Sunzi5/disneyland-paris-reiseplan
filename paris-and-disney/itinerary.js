@@ -6,7 +6,7 @@ export const days = [
       ['Abfahrt Linz', '', '09:00'],
       ['Abflug Wien', '', '12:55'],
       ['Ankunft Paris Charles de Gaulle', 'Flughafen CDG', '15:10'],
-      ['Fahrt zur Unterkunft', 'Mit Öffis, Shuttle oder Uber.'],
+      ['Fahrt zur Unterkunft', 'Direkt per TGV ab CDG 2 bis Marne-la-Vallée–Chessy ist eine Option. Von dort weiter nach Serris. Shuttle oder Taxi sind Alternativen.'],
       ['Abend in Disney Village', 'Ausruhen oder eventuell essen gehen und durch Disney Village schlendern. Kein Parkticket nötig.']
     ]
   },
@@ -25,7 +25,7 @@ export const days = [
     date: '08.01.', iso: '2027-01-08', weekday: 'Freitag', title: 'Disney Adventure World', icon: 'sparkles',
     stops: [
       ['Adventure Way', 'Rapunzel Tangled Spin und Tangled Garden.'],
-      ['World of Frozen', 'Direkt weiter zu Frozen Ever After.'],
+      ['World of Frozen', 'Direkt weiter zu Frozen Ever After. Die Show A Celebration in Arendelle kehrt laut Disney am 3. April 2027 zurück.'],
       ['Worlds of Pixar', 'Ratatouille, Crush’s Coaster, Cars und Toy Story.'],
       ['World Premiere Plaza', 'Tower of Terror, Mickey and the Magician und die Pixar-Show.'],
       ['Marvel Avengers Campus', 'Avengers Assemble: Flight Force und Spider-Man.'],
@@ -35,7 +35,7 @@ export const days = [
   {
     date: '09.01.', iso: '2027-01-09', weekday: 'Samstag', title: 'Sightseeing in Paris', icon: 'pin',
     stops: [
-      ['Fahrt nach Paris und Frühstück', 'Mit dem RER A von der Unterkunft nach Paris, dann mit der Metro zum Eiffelturm.'],
+      ['Fahrt nach Paris und Frühstück', 'RER A ab Val d’Europe bis Charles de Gaulle–Étoile. Von dort bringt euch die Métro 6 nach Bir-Hakeim für den Eiffelturm.'],
       ['Eiffelturm und Trocadéro', 'Auf den Eiffelturm fahren, Aussicht vom Trocadéro genießen und Baguette-Schwertkampf.'],
       ['Île de la Cité, Notre-Dame und Pont Neuf', 'Eine Stunde auf der Seine fahren und danach Mittag essen.'],
       ['Vom Louvre zum Arc de Triomphe', 'Über den Jardin des Tuileries, die Place de la Concorde und die Champs-Élysées.'],
@@ -46,12 +46,12 @@ export const days = [
   {
     date: '10.01.', iso: '2027-01-10', weekday: 'Sonntag', title: 'Paris und Heimreise', icon: 'plane',
     stops: [
-      ['Frühstück und Fahrt nach Paris', 'Mit dem RER A von der Unterkunft nach Châtelet–Les Halles. Dort das Gepäck bei City Locker abgeben.', '', {
+      ['Frühstück und Fahrt nach Paris', 'RER A ab Val d’Europe nach Châtelet–Les Halles. City Locker liegt in der 82 Rue des Gravilliers.', '', {
         label: 'City Locker Châtelet',
         url: 'https://www.citylocker.paris/en/luggage-storage-in-paris/2-chatelet-luggage-locker.html'
       }],
       ['Opéra Garnier und Galeries Lafayette', 'Bummeln, die Aussicht von der Dachterrasse genießen und Mittag essen. Eventuell weitere Stopps (Schneckenmarkt?).'],
-      ['Abfahrt Paris', 'Gepäck in Châtelet abholen und mit dem RER B zum Flughafen CDG fahren.', '18:00'],
+      ['Abfahrt Paris', 'Gepäck abholen. Ab Châtelet–Les Halles mit dem RER B Richtung Aéroport Charles de Gaulle 2–TGV fahren.', '18:00'],
       ['Abflug Paris Charles de Gaulle', 'Flughafen CDG', '20:55'],
       ['Ankunft Wien', '', '22:55'],
       ['Ankunft Linz', 'In der Nacht auf Montag, 11. Januar.', 'ca. 01:45']
@@ -97,7 +97,7 @@ export const areas = [
         ['Rapunzel – Neu verföhnt', 'Rundfahrt', true], ['Tangled Garden'], ['Toy Story Garden']
       ]],
       ['World of Frozen', '', [
-        ['Frozen Ever After', 'Bootsfahrt', true], ['Begehbare Frozen-Welt'], ['A Celebration in Arendelle', 'Show']
+        ['Frozen Ever After', 'Bootsfahrt', true], ['Begehbare Frozen-Welt'], ['A Celebration in Arendelle', 'Laut Disney wieder ab 3. April 2027']
       ]],
       ['Worlds of Pixar', '', [
         ['Ratatouille', '4D-Dark-Ride', true], ['Crush’s Coaster', 'Findet Nemo · Achterbahn', true],
