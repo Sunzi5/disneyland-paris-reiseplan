@@ -1,0 +1,222 @@
+import { areas, days } from './itinerary.js';
+
+const icons = {
+  plane: '<path d="M17 21v-8l-5-8-5 8v8l5-3 5 3Z"/><path d="M7 14 2 17v-3l5-4m10 4 5 3v-3l-5-4M12 5V2"/>',
+  pin: '<path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/>',
+  sparkles: '<path d="M10 2l2.2 6.8L19 11l-6.8 2.2L10 20l-2.2-6.8L1 11l6.8-2.2L10 2Zm9 14v6m-3-3h6m-3-16v4m-2-2h4"/>',
+  search: '<circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/>'
+};
+
+function icon(name) {
+  return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[name]}</svg>`;
+}
+
+function make(tag, className = '', content = '') {
+  const node = document.createElement(tag);
+  node.className = className;
+  node.textContent = content;
+  return node;
+}
+
+function readChecks() {
+  try {
+    const stored = JSON.parse(localStorage.getItem('disneyland-paris-2027-checks'));
+    return new Set(Array.isArray(stored) ? stored : []);
+  } catch {
+    return new Set();
+  }
+}
+
+for (const node of document.querySelectorAll('[data-icon]')) {
+  node.innerHTML = icon(node.dataset.icon);
+}
+
+const checkedStops = readChecks();
+const dayTabs = document.querySelector('#day-tabs');
+const dayPanels = document.querySelector('#day-panels');
+const totalProgress = document.querySelector('#total-progress');
+const totalStops = days.reduce((total, day) => total + day.stops.length, 0);
+const tabs = [];
+const panels = [];
+
+function refreshProgress() {
+  const completed = dayPanels.querySelectorAll('input:checked').length;
+  totalProgress.textContent = `${completed} / ${totalStops} erledigt`;
+}
+
+function activateDay(activeIndex, focus = false) {
+  tabs.forEach((tab, index) => {
+    const active = index === activeIndex;
+    tab.setAttribute('aria-selected', String(active));
+    tab.tabIndex = active ? 0 : -1;
+    panels[index].hidden = !active;
+  });
+
+  if (focus) tabs[activeIndex].focus();
+}
+
+days.forEach((day, index) => {
+  const tab = make('button', 'day-tab');
+  tab.type = 'button';
+  tab.id = `tab-${day.iso}`;
+  tab.setAttribute('role', 'tab');
+  tab.setAttribute('aria-controls', `day-${day.iso}`);
+  tab.setAttribute('aria-label', `${day.weekday}, ${day.date}`);
+  const date = make('time', 'tab-date', day.date);
+  date.dateTime = day.iso;
+  tab.append(make('span', 'tab-weekday', day.weekday), make('span', 'tab-weekday-short', day.weekday.slice(0, 2)), date);
+  tab.addEventListener('click', () => activateDay(index));
+  tabs.push(tab);
+  dayTabs.append(tab);
+
+  const panel = make('article', 'day-panel');
+  panel.id = `day-${day.iso}`;
+  panel.setAttribute('role', 'tabpanel');
+  panel.setAttribute('aria-labelledby', tab.id);
+  panel.tabIndex = 0;
+  const header = make('div', 'day-header');
+  const emblem = make('span', 'day-emblem');
+  emblem.innerHTML = icon(day.icon);
+  const title = make('div');
+  title.append(make('p', 'day-caption', `${day.weekday}, ${day.date}2027`), make('h3', '', day.title));
+  header.append(emblem, title);
+
+  const list = make('ol', 'stops');
+  day.stops.forEach(([name, description, time, link], stopIndex) => {
+    const key = `${day.iso}/${stopIndex}`;
+    const row = make('li', 'stop');
+    const label = make('label', 'stop-label');
+    const checkbox = make('input', 'stop-checkbox');
+    checkbox.type = 'checkbox';
+    checkbox.checked = checkedStops.has(key);
+    checkbox.addEventListener('change', () => {
+      if (checkbox.checked) checkedStops.add(key);
+      else checkedStops.delete(key);
+      try {
+        localStorage.setItem('disneyland-paris-2027-checks', JSON.stringify([...checkedStops]));
+      } catch {
+        // Checkmarks remain usable for the current page if storage is unavailable.
+      }
+      refreshProgress();
+    });
+    const body = make('span', 'stop-body');
+    body.append(make('span', 'stop-name', name));
+    if (description) body.append(make('span', 'stop-description', description));
+    label.append(checkbox, body);
+    row.append(label);
+    if (time) {
+      const stamp = make('time', 'stop-time', `${time} Uhr`);
+      stamp.dateTime = time.slice(-5);
+      row.append(stamp);
+    }
+    if (link) {
+      const anchor = make('a', 'stop-link', link.label);
+      anchor.href = link.url;
+      row.append(anchor);
+    }
+    list.append(row);
+  });
+
+  panel.append(header, list);
+  panels.push(panel);
+  dayPanels.append(panel);
+});
+
+dayTabs.addEventListener('keydown', (event) => {
+  const index = tabs.indexOf(event.target);
+  if (index < 0) return;
+  const destinations = {
+    ArrowLeft: (index + tabs.length - 1) % tabs.length,
+    ArrowRight: (index + 1) % tabs.length,
+    Home: 0,
+    End: tabs.length - 1
+  };
+  if (!Object.hasOwn(destinations, event.key)) return;
+  event.preventDefault();
+  activateDay(destinations[event.key], true);
+});
+
+activateDay(0);
+refreshProgress();
+
+const programFilters = document.querySelector('#program-filters');
+const programSearch = document.querySelector('#program-search');
+const programGroups = document.querySelector('#program-groups');
+const filterStatus = document.querySelector('#filter-status');
+let selectedArea = 'all';
+let resultAnnouncement;
+
+function normalize(text) {
+  return text.toLocaleLowerCase('de')
+    .normalize('NFD')
+    .replace(/\p{Diacritic}/gu, '')
+    .replace(/ß/g, 'ss');
+}
+
+function renderProgram() {
+  const terms = normalize(programSearch.value).trim().split(/\s+/).filter(Boolean);
+  const matches = (text) => terms.every((term) => normalize(text).includes(term));
+  const results = document.createDocumentFragment();
+  let total = 0;
+
+  for (const area of areas) {
+    if (selectedArea !== 'all' && selectedArea !== area.id) continue;
+
+    for (const [name, subtitle, entries] of area.groups) {
+      const groupText = `${area.label} ${name} ${subtitle}`;
+      const visibleEntries = entries.filter(([item, description, , children]) =>
+        matches(`${groupText} ${item} ${description ?? ''} ${children?.join(' ') ?? ''}`)
+      );
+      if (!visibleEntries.length) continue;
+
+      total += visibleEntries.length;
+      const group = make('details', 'program-group');
+      group.open = terms.length > 0;
+      const summary = make('summary');
+      const groupTitle = make('span', 'group-title');
+      groupTitle.append(make('strong', '', name), make('span', 'group-area', subtitle || area.label));
+      const count = visibleEntries.length;
+      summary.append(groupTitle, make('span', 'group-count', count === 1 ? '1 Punkt' : `${count} Punkte`));
+      const list = make('ul', 'attractions');
+
+      for (const [item, description, emphasized, children] of visibleEntries) {
+        const row = make('li');
+        row.append(make(emphasized ? 'strong' : 'span', 'attraction-name', item));
+        if (description) row.append(make('span', 'attraction-description', description));
+        if (children) {
+          const sublist = make('ul');
+          sublist.append(...children.map((child) => make('li', '', child)));
+          row.append(sublist);
+        }
+        list.append(row);
+      }
+
+      group.append(summary, list);
+      results.append(group);
+    }
+  }
+
+  if (!total) results.append(make('p', 'no-results', 'Keine Programmpunkte gefunden.'));
+  programGroups.replaceChildren(results);
+  window.clearTimeout(resultAnnouncement);
+  resultAnnouncement = window.setTimeout(() => {
+    filterStatus.textContent = total === 1 ? '1 Programmpunkt gefunden.' : `${total} Programmpunkte gefunden.`;
+  }, 250);
+}
+
+for (const { id, label } of [{ id: 'all', label: 'Alle' }, ...areas]) {
+  const filter = make('button', 'program-filter', label);
+  filter.type = 'button';
+  filter.setAttribute('aria-pressed', String(id === selectedArea));
+  filter.addEventListener('click', () => {
+    selectedArea = id;
+    for (const button of programFilters.children) {
+      button.setAttribute('aria-pressed', String(button === filter));
+    }
+    renderProgram();
+  });
+  programFilters.append(filter);
+}
+
+programSearch.addEventListener('input', renderProgram);
+renderProgram();

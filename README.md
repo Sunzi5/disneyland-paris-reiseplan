@@ -1,0 +1,9 @@
+# Disneyland Paris · Reiseplan
+
+Ein interaktiver Reiseplan für Disneyland Paris und Paris vom 6. bis 10. Januar 2027. Die Website ist statisch und benötigt keine Build-Schritte. Für eine lokale Vorschau das Projektverzeichnis mit einem einfachen HTTP-Server bereitstellen.
+
+- `itinerary.js` enthält die Reisedaten, Tagespläne und Programmpunkte.
+- `app.js` steuert Tagesauswahl, Checkliste, Filter und Suche. Der Fortschritt wird im jeweiligen Browser gespeichert.
+- `styles.css` enthält das responsive Layout.
+
+Das Schlossfoto stammt aus der bereitgestellten Reiseplanung. Die Schrift [Waltograph](https://mickeyavenue.com/fonts/waltograph/) von Justin Callaghan wird für die Überschriften verwendet. Die zugehörigen Lizenz- und Begleittexte liegen in `assets/`.

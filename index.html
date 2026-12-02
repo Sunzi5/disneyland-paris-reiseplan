@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#174c7e">
+  <meta name="description" content="Interaktiver Reiseplan für fünf Tage in Disneyland Paris und Paris vom 6. bis 10. Januar 2027.">
+  <title>Disneyland Paris · Reiseplan</title>
+  <link rel="preload" href="./assets/waltograph.otf" as="font" type="font/otf" crossorigin>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#reiseplan">Zum Reiseplan springen</a>
+  <header class="site-header" id="start">
+    <div class="shell header-inner">
+      <a class="brand" href="#start">
+        <span class="brand-star" aria-hidden="true">✦</span>
+        <span>Disneyland Paris</span>
+      </a>
+      <nav aria-label="Hauptnavigation">
+        <a href="#reiseplan">Reiseplan</a>
+        <a href="#programm">Programm</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="trip-date"><span aria-hidden="true">✦</span> 6.–10. Januar 2027</p>
+        <h1 class="script" id="hero-title">Disneyland <span>Paris</span></h1>
+        <p class="hero-description">5 Tage zwischen den Disney Parks und Paris.</p>
+        <a class="hero-link" href="#reiseplan">Reiseplan ansehen</a>
+      </div>
+      <figure class="hero-image">
+        <img src="./assets/castle.jpg" width="570" height="570" alt="Dornröschenschloss mit rosa Türmen unter blauem Himmel" fetchpriority="high">
+      </figure>
+    </section>
+
+    <div class="travel" aria-label="Reisedaten">
+      <article class="travel-card">
+        <div class="travel-icon" data-icon="plane" aria-hidden="true"></div>
+        <div>
+          <h2>Hinflug · 6. Januar</h2>
+          <p>Wien <span aria-hidden="true">→</span><span class="sr-only">nach</span> Paris</p>
+          <small>VIE 12:55 · CDG 15:10</small>
+        </div>
+      </article>
+      <article class="travel-card">
+        <div class="travel-icon" data-icon="pin" aria-hidden="true"></div>
+        <div>
+          <h2>Unterkunft · 4 Nächte</h2>
+          <p><a href="https://www.booking.com/hotel/fr/cours-du-rhin-disneyland-bmyguest-serris.de.html">Disneyland Résidence Bmyguest</a></p>
+          <small>10 Cours du Rhin, 77700 Serris, Frankreich</small>
+        </div>
+      </article>
+      <article class="travel-card">
+        <div class="travel-icon" data-icon="plane" aria-hidden="true"></div>
+        <div>
+          <h2>Rückflug · 10. Januar</h2>
+          <p>Paris <span aria-hidden="true">→</span><span class="sr-only">nach</span> Wien</p>
+          <small>CDG 20:55 · VIE 22:55</small>
+        </div>
+      </article>
+    </div>
+
+    <section id="reiseplan" class="content-section" aria-labelledby="plan-title">
+      <div class="section-heading">
+        <div>
+          <h2 class="script" id="plan-title">Reiseplan</h2>
+          <p>Deine fünf Tage im Überblick.</p>
+        </div>
+        <output id="total-progress" class="progress-label" aria-live="polite"></output>
+      </div>
+      <div id="day-tabs" class="day-tabs" role="tablist" aria-label="Reisetag"></div>
+      <div id="day-panels"></div>
+      <noscript><p>Aktiviere JavaScript, um den Reiseplan und das Programm zu öffnen.</p></noscript>
+    </section>
+
+    <section id="programm" class="content-section" aria-labelledby="program-title">
+      <div class="section-heading">
+        <div>
+          <h2 class="script" id="program-title">Programmpunkte</h2>
+          <p>Attraktionen, Shows und Sehenswürdigkeiten entdecken.</p>
+        </div>
+        <label class="search">
+          <span data-icon="search" aria-hidden="true"></span>
+          <span class="sr-only">Programmpunkte suchen</span>
+          <input id="program-search" type="search" placeholder="Programmpunkte suchen">
+        </label>
+      </div>
+      <div id="program-filters" class="program-filters" role="group" aria-label="Bereich filtern"></div>
+      <p class="sr-only" id="filter-status" role="status"></p>
+      <div id="program-groups" class="program-groups"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <p><strong>Disneyland Paris</strong> <span>·</span> 6.–10. Januar 2027</p>
+      <a href="#start">Nach oben <span aria-hidden="true">↑</span></a>
+    </div>
+  </footer>
+</body>
+</html>
