@@ -1,4 +1,6 @@
 import { areas, days } from './itinerary.js';
+import { mapForDay } from './paris-and-disney/map-data.js';
+import { flights } from './paris-and-disney/flight-data.mjs';
 
 const icons = {
   plane: '<path d="M17 21v-8l-5-8-5 8v8l5-3 5 3Z"/><path d="M7 14 2 17v-3l5-4m10 4 5 3v-3l-5-4M12 5V2"/>',
@@ -18,10 +20,25 @@ function make(tag, className = '', content = '') {
   return node;
 }
 
+const checklistKey = 'disneyland-paris-2027-checks';
+const stopKey = (day, name) => `${day.iso}:${name}`;
+const previousSunday = ['Frühstück und Fahrt nach Paris', 'Opéra Garnier und Galeries Lafayette'];
+
 function readChecks() {
   try {
-    const stored = JSON.parse(localStorage.getItem('disneyland-paris-2027-checks'));
-    return new Set(Array.isArray(stored) ? stored : []);
+    const stored = JSON.parse(localStorage.getItem(checklistKey));
+    const saved = new Set(Array.isArray(stored) ? stored : []);
+    const migrated = new Set();
+    for (const day of days) {
+      for (const [index, [name]] of day.stops.entries()) {
+        const key = stopKey(day, name);
+        const previousIndex = day.iso === '2027-01-10' ? previousSunday.indexOf(name) : index;
+        if (saved.has(key) || (previousIndex >= 0 && saved.has(`${day.iso}/${previousIndex}`))) {
+          migrated.add(key);
+        }
+      }
+    }
+    return migrated;
   } catch {
     return new Set();
   }
@@ -29,6 +46,11 @@ function readChecks() {
 
 for (const node of document.querySelectorAll('[data-icon]')) {
   node.innerHTML = icon(node.dataset.icon);
+}
+
+for (const flight of flights) {
+  const summary = document.querySelector(`[data-flight-summary="${flight.number}"]`);
+  summary.textContent = `${flight.number.replace(/^AF/, 'AF ')} · ${flight.departure}–${flight.arrival}`;
 }
 
 const checkedStops = readChecks();
@@ -79,11 +101,14 @@ days.forEach((day, index) => {
   emblem.innerHTML = icon(day.icon);
   const title = make('div');
   title.append(make('p', 'day-caption', `${day.weekday}, ${day.date}2027`), make('h3', '', day.title));
-  header.append(emblem, title);
+  const mapLink = make('a', 'day-map-link', 'Karte zum Tag');
+  mapLink.href = '#karten';
+  mapLink.dataset.mapView = mapForDay[day.iso];
+  header.append(emblem, title, mapLink);
 
   const list = make('ol', 'stops');
-  day.stops.forEach(([name, description, time, link], stopIndex) => {
-    const key = `${day.iso}/${stopIndex}`;
+  day.stops.forEach(([name, description, time, link]) => {
+    const key = stopKey(day, name);
     const row = make('li', 'stop');
     const label = make('label', 'stop-label');
     const checkbox = make('input', 'stop-checkbox');
@@ -93,7 +118,7 @@ days.forEach((day, index) => {
       if (checkbox.checked) checkedStops.add(key);
       else checkedStops.delete(key);
       try {
-        localStorage.setItem('disneyland-paris-2027-checks', JSON.stringify([...checkedStops]));
+        localStorage.setItem(checklistKey, JSON.stringify([...checkedStops]));
       } catch {
         // Checkmarks remain usable for the current page if storage is unavailable.
       }

@@ -7,8 +7,12 @@
   <meta name="description" content="Interaktiver Reiseplan für fünf Tage in Disneyland Paris und Paris vom 6. bis 10. Januar 2027.">
   <title>Disneyland Paris · Reiseplan</title>
   <link rel="preload" href="./assets/waltograph.otf" as="font" type="font/otf" crossorigin>
+  <link rel="stylesheet" href="./paris-and-disney/vendor/leaflet/leaflet.css">
   <link rel="stylesheet" href="./styles.css">
   <script type="module" src="./app.js"></script>
+  <script defer src="./paris-and-disney/vendor/leaflet/leaflet.js"></script>
+  <script type="module" src="./paris-and-disney/trip-map.js"></script>
+  <script type="module" src="./paris-and-disney/flight-status.js"></script>
 </head>
 <body>
   <a class="skip" href="#reiseplan">Zum Reiseplan springen</a>
@@ -20,7 +24,9 @@
       </a>
       <nav aria-label="Hauptnavigation">
         <a href="#reiseplan">Reiseplan</a>
+        <a href="#karten">Karten</a>
         <a href="#programm">Programm</a>
+        <a href="#reisedaten">Reisedaten</a>
       </nav>
     </div>
   </header>
@@ -42,9 +48,9 @@
       <article class="travel-card">
         <div class="travel-icon" data-icon="plane" aria-hidden="true"></div>
         <div>
-          <h2>Hinflug · 6. Januar</h2>
-          <p>Wien <span aria-hidden="true">→</span><span class="sr-only">nach</span> Paris</p>
-          <small>VIE 12:55 · CDG 15:10</small>
+          <h2>Flug · 6. Januar</h2>
+          <p><a href="#reisedaten">Wien <span aria-hidden="true">→</span><span class="sr-only">nach</span> Paris</a></p>
+          <small data-flight-summary="AF1139">AF 1139</small>
         </div>
       </article>
       <article class="travel-card">
@@ -58,9 +64,9 @@
       <article class="travel-card">
         <div class="travel-icon" data-icon="plane" aria-hidden="true"></div>
         <div>
-          <h2>Rückflug · 10. Januar</h2>
-          <p>Paris <span aria-hidden="true">→</span><span class="sr-only">nach</span> Wien</p>
-          <small>CDG 20:55 · VIE 22:55</small>
+          <h2>Flug · 10. Januar</h2>
+          <p><a href="#reisedaten">Wien <span aria-hidden="true">→</span><span class="sr-only">nach</span> Paris</a></p>
+          <small data-flight-summary="AF1239">AF 1239</small>
         </div>
       </article>
     </div>
@@ -78,6 +84,32 @@
       <noscript><p>Aktiviere JavaScript, um den Reiseplan und das Programm zu öffnen.</p></noscript>
     </section>
 
+    <section id="karten" class="content-section" aria-labelledby="maps-title">
+      <div class="section-heading">
+        <div>
+          <h2 class="script" id="maps-title">Karten</h2>
+          <p>Sehenswürdigkeiten, Attraktionen und Bahnhöfe auf einen Blick.</p>
+        </div>
+      </div>
+      <div class="map-views" id="map-views" role="group" aria-label="Kartenansicht auswählen" hidden></div>
+      <div class="map-frame">
+        <div class="map-canvas" id="trip-map" role="region" aria-label="Interaktive Reisekarte"></div>
+        <div class="map-sidebar" id="map-sidebar" hidden>
+          <div class="map-guide">
+            <h3 id="map-title"></h3>
+            <p id="map-caption"></p>
+            <p id="tile-notice" hidden>Kartenhintergrund nicht verfügbar. Markierungen und Ortslinks bleiben nutzbar.</p>
+          </div>
+          <ol class="map-stops" id="map-stops" aria-labelledby="map-title"></ol>
+        </div>
+        <p class="map-placeholder" id="map-placeholder">Die interaktive Karte wird beim Öffnen geladen.</p>
+      </div>
+      <div class="map-footer">
+        <span id="map-key" hidden>Gestrichelt: schematische Verbindungen zwischen den Stopps.</span>
+        <a id="map-source" href="https://www.disneylandparis.com/de-de/faq/disneyparks/karten">Offizieller Disney-Parkplan</a>
+      </div>
+    </section>
+
     <section id="programm" class="content-section" aria-labelledby="program-title">
       <div class="section-heading">
         <div>
@@ -93,6 +125,74 @@
       <div id="program-filters" class="program-filters" role="group" aria-label="Bereich filtern"></div>
       <p class="sr-only" id="filter-status" role="status"></p>
       <div id="program-groups" class="program-groups"></div>
+      <ul class="travel-links park-links" aria-label="Aktuelles Disney-Programm">
+        <li><a href="https://www.disneylandparis.com/de-de/kalender/oeffnungszeiten">Offizielle Parköffnungszeiten</a></li>
+        <li><a href="https://www.disneylandparis.com/en-int/entertainment/shows-and-parades">Showprogramm und Spielpausen</a></li>
+      </ul>
+    </section>
+
+    <section id="reisedaten" class="content-section" aria-labelledby="logistics-title">
+      <div class="section-heading">
+        <div>
+          <h2 class="script" id="logistics-title">Reisedaten</h2>
+          <p>Flüge, Gates und Transfers.</p>
+        </div>
+      </div>
+      <div class="flight-grid" id="flight-grid"></div>
+      <template id="flight-card">
+        <article class="flight-card">
+          <div class="flight-card-top">
+            <h3><time></time></h3>
+            <span class="flight-number"></span>
+          </div>
+          <div class="flight-legs">
+            <div><p>Wien <abbr title="Flughafen Wien-Schwechat">VIE</abbr></p><time data-flight-time="departure"></time><small>Terminal 1</small></div>
+            <span class="flight-direction"><span aria-hidden="true">→</span><span class="sr-only">nach</span></span>
+            <div><p>Paris <abbr title="Paris–Charles de Gaulle">CDG</abbr></p><time data-flight-time="arrival"></time><small>Terminal 2F</small></div>
+          </div>
+          <dl class="flight-details">
+            <div><dt>Fluggesellschaft</dt><dd>Air France</dd></div>
+            <div><dt>Flugzeugtyp</dt><dd>Airbus A220-300 laut Flugplan</dd></div>
+            <div><dt>Dauer</dt><dd data-flight-duration></dd></div>
+            <div><dt>Check-in Wien</dt><dd>Derzeit Schalter 151–162</dd></div>
+          </dl>
+          <div class="flight-gate">
+            <div>
+              <p>Abfluggate in Wien</p>
+              <output class="gate-value">Gate wird vor dem Abflug geprüft</output>
+              <small class="gate-checked" hidden></small>
+            </div>
+            <button type="button" class="gate-refresh" hidden>Jetzt prüfen</button>
+          </div>
+          <a class="detail-link"></a>
+        </article>
+      </template>
+      <p class="flight-note">AF 1139 und AF 1239 fliegen beide von Wien nach Paris. Die Flugnummer für die Rückreise von Paris nach Wien ist noch offen.</p>
+      <p class="flight-meta">Flugplanzeiten in MEZ. Ab 26 Stunden vor Abflug wird die Wiener Abflugtafel im 10-Minuten-Takt abgefragt. Die geöffnete Seite aktualisiert die Anzeige alle 2 Minuten.</p>
+      <ul class="travel-links" aria-label="Flugstatus, Flugzeug und Flughafenpläne">
+        <li><a href="https://viennaairport.com/departures">Live-Abflugtafel Wien</a></li>
+        <li><a href="https://wwws.airfrance.at/en/flight-status">Air France Flugstatus</a></li>
+        <li><a href="https://maps.viennaairport.com/apps/index.html?key=115000C6111&amp;rel=de">Flughafenplan Wien</a></li>
+        <li><a href="https://www.parisaeroport.fr/docs/default-source/passager-fichiers/plans/terminal_2f-2g.pdf">Terminalplan CDG 2F (PDF)</a></li>
+        <li><a href="https://viennaairport.com/en/passengers/airport/airlines">Airlines und Check-in in Wien</a></li>
+        <li><a href="https://corporate.airfrance.com/en/press-releases/air-france-unveils-its-first-airbus-a220-300">A220-300 · 148 Sitze, 2+3</a></li>
+      </ul>
+      <div class="transfer-grid">
+        <article class="travel-card">
+          <div class="travel-icon" data-icon="plane" aria-hidden="true"></div>
+          <div>
+            <h3><a href="https://www.sncf-connect.com/en-en/train/route/roissy-charles-de-gaulle/marne-la-vallee-chessy">CDG nach Disneyland</a></h3>
+            <small>TGV ab CDG 2 bis Marne-la-Vallée–Chessy, rund 10 Min. reine Zugfahrt. Weiterfahrt nach Serris einplanen.</small>
+          </div>
+        </article>
+        <article class="travel-card">
+          <div class="travel-icon" data-icon="pin" aria-hidden="true"></div>
+          <div>
+            <h3><a href="https://www.bonjour-ratp.fr/aeroports/roissy-charles-de-gaulle/acces/rer/">Mit dem RER B zum CDG</a></h3>
+            <small>Ab Châtelet–Les Halles Richtung Aéroport Charles de Gaulle 2–TGV. Von dort rund 10 Min. zu Terminal 2F.</small>
+          </div>
+        </article>
+      </div>
     </section>
   </main>
 

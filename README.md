@@ -2,7 +2,7 @@
 
 Ein interaktiver Reiseplan für Disneyland Paris und Paris vom 6. bis 10. Januar 2027. Die Website ist statisch und benötigt keine Build-Schritte. Für eine lokale Vorschau das Projektverzeichnis mit einem einfachen HTTP-Server bereitstellen.
 
-- `itinerary.js` enthält die Reisedaten, Tagespläne und Programmpunkte.
+- Beide Designs lesen Tagespläne, Programmpunkte, Flugdaten und Kartenmarkierungen aus `paris-and-disney/`.
 - `app.js` steuert Tagesauswahl, Checkliste, Filter und Suche. Der Fortschritt wird im jeweiligen Browser gespeichert.
 - `styles.css` enthält das responsive Layout.
 

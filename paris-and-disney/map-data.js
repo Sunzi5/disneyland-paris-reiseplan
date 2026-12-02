@@ -1,5 +1,13 @@
 // Disney pins use guest-entrance or viewing-area coordinates from the official resort map.
 // The two street addresses use France's national address geocoder.
+export const mapForDay = {
+  '2027-01-06': 'transfer',
+  '2027-01-07': 'disneyland',
+  '2027-01-08': 'adventure',
+  '2027-01-09': 'paris-saturday',
+  '2027-01-10': 'paris-sunday'
+};
+
 const disneyMap = {
   label: 'Offizielle Disney-Karte',
   url: 'https://www.disneylandparis.com/en-int/maps'

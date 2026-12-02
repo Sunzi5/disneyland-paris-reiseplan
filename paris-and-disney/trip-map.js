@@ -11,6 +11,7 @@ const stopsList = find('#map-stops');
 const placeholder = find('#map-placeholder');
 const key = find('#map-key');
 const source = find('#map-source');
+const routeColor = getComputedStyle(canvas).getPropertyValue('--map-route').trim() || '#743752';
 const views = new Map(mapViews.map((view) => [view.id, view]));
 let activeView = mapViews[0];
 let map;
@@ -61,7 +62,7 @@ function renderView() {
 
   for (const line of lines) {
     window.L.polyline(line.map((number) => points[number - 1]), {
-      color: '#743752', dashArray: '5 7', weight: 3, opacity: .8, interactive: false
+      color: routeColor, dashArray: '5 7', weight: 3, opacity: .8, interactive: false
     }).addTo(markers);
   }
 

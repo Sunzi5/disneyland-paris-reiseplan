@@ -1,4 +1,5 @@
 import { days, areas } from './itinerary.js';
+import { mapForDay } from './map-data.js';
 
 const find = (selector) => document.querySelector(selector);
 
@@ -26,7 +27,6 @@ const calendarFormat = new Intl.DateTimeFormat('de-DE', {
 });
 const stopId = (day, title) => `${day.iso}:${title}`;
 const availableStops = new Set(days.flatMap((day) => day.stops.map(([title]) => stopId(day, title))));
-const dayMaps = ['transfer', 'disneyland', 'adventure', 'paris-saturday', 'paris-sunday'];
 let selectedDay = 0;
 let completed = new Set();
 
@@ -122,7 +122,7 @@ function showDay(index, focus) {
   dayDate.dateTime = day.iso;
   dayDate.textContent = calendarFormat.format(new Date(`${day.iso}T12:00:00Z`));
   dayTitle.textContent = day.title;
-  dayMapLink.dataset.mapView = dayMaps[index];
+  dayMapLink.dataset.mapView = mapForDay[day.iso];
   dayMapLink.querySelector('span').textContent = index === 0 ? 'Transferkarte ansehen' : 'Tageskarte ansehen';
   timeline.replaceChildren(...day.stops.map((stop, stopIndex) => createStop(day, stop, stopIndex)));
   setStep(previous, days[index - 1]);
