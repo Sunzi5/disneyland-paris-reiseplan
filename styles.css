@@ -133,7 +133,7 @@ img, svg { display: block; }
 }
 .hero-link:hover { background: #e0efff; }
 .hero-link:focus-visible { outline-color: #e0efff; }
-.hero-image { position: relative; margin: 0; min-width: 0; min-height: 450px; background: #9dc5e6; }
+.hero-image { position: relative; margin: 0; min-width: 0; min-height: 450px; overflow: hidden; background: #9dc5e6; }
 .hero-image img { position: absolute; width: 100%; height: 100%; object-fit: cover; object-position: center 52%; }
 
 .travel { display: grid; grid-template-columns: 1fr 1.27fr 1fr; gap: 16px; margin-top: 18px; }
@@ -475,6 +475,93 @@ img, svg { display: block; }
   .brand { white-space: nowrap; font-size: .82rem; }
   .header-inner nav { gap: 7px; font-size: .8rem; }
   .brand-star { width: 23px; height: 23px; }
+}
+
+@keyframes rise-in {
+  from { opacity: .5; translate: 0 11px; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+@keyframes castle-reveal {
+  from { opacity: .6; scale: 1.065; clip-path: inset(0 7% 0 0); }
+  to { opacity: 1; scale: 1; clip-path: inset(0); }
+}
+
+@keyframes castle-sheen {
+  0% { opacity: 0; translate: -80% 0; }
+  35% { opacity: 1; }
+  100% { opacity: 0; translate: 80% 0; }
+}
+
+@keyframes starlight {
+  0%, 100% { opacity: 0; scale: .35; rotate: -13deg; }
+  48% { opacity: .95; scale: 1.15; rotate: 10deg; }
+}
+
+@keyframes caption-star {
+  0%, 100% { opacity: .68; scale: 1; }
+  50% { opacity: 1; scale: 1.3; }
+}
+
+@keyframes stop-enter {
+  from { opacity: .72; translate: -7px 0; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-copy > * { animation: rise-in .52s cubic-bezier(.22, 1, .36, 1) both; }
+  .hero-copy h1 { animation-delay: 70ms; }
+  .hero-description { animation-delay: 140ms; }
+  .hero-copy .hero-link { animation-delay: 210ms; }
+  .hero-copy::before { animation: caption-star 1s .38s; }
+  .hero-copy::after { animation: caption-star .85s .72s; }
+  .hero-image img { animation: castle-reveal .9s cubic-bezier(.22, 1, .36, 1) both; }
+  .hero-image::after {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(110deg, transparent 38%, #e9f8ff65 50%, transparent 62%);
+    content: "";
+    pointer-events: none;
+    animation: castle-sheen 1s .14s both;
+  }
+  .hero-glints::before, .hero-glints::after {
+    position: absolute;
+    z-index: 1;
+    color: #fff;
+    content: "✦";
+    line-height: 1;
+    text-shadow: 0 0 11px #d6f1ff;
+    pointer-events: none;
+    animation: starlight .85s both;
+  }
+  .hero-glints::before { top: 21%; left: 22%; font-size: 19px; animation-delay: .35s; }
+  .hero-glints::after { top: 13%; right: 23%; font-size: 13px; animation-delay: .64s; }
+
+  .is-revealed { animation: rise-in .52s cubic-bezier(.22, 1, .36, 1) both; }
+  .travel > .travel-card.is-revealed:nth-child(2) { animation-delay: 65ms; }
+  .travel > .travel-card.is-revealed:nth-child(3) { animation-delay: 130ms; }
+
+  .day-panel:not([hidden]) .stop { animation: stop-enter .26s ease-out both; }
+  .day-panel:not([hidden]) .stop:nth-child(2) { animation-delay: 28ms; }
+  .day-panel:not([hidden]) .stop:nth-child(3) { animation-delay: 56ms; }
+  .day-panel:not([hidden]) .stop:nth-child(4) { animation-delay: 84ms; }
+  .day-panel:not([hidden]) .stop:nth-child(n+5) { animation-delay: 112ms; }
+
+  .hero-link, .day-tab, .day-map-link, .program-filter, .map-view, .gate-refresh {
+    transition: background-color .18s ease, border-color .18s ease, color .18s ease, transform .18s ease;
+  }
+  .travel-card, .program-group { transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease; }
+  .program-group summary::after { transition: transform .18s ease; }
+  .stop-name { transition: color .18s ease; }
+
+  @media (hover: hover) {
+    .hero-link:hover, .day-tab:hover, .map-view:hover { transform: translateY(-2px); }
+    .travel-card:hover, .program-group:hover {
+      transform: translateY(-2px);
+      border-color: #b6d3e8;
+      box-shadow: 0 8px 18px #183d6213;
+    }
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

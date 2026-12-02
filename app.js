@@ -58,8 +58,21 @@ const dayTabs = document.querySelector('#day-tabs');
 const dayPanels = document.querySelector('#day-panels');
 const totalProgress = document.querySelector('#total-progress');
 const totalStops = days.reduce((total, day) => total + day.stops.length, 0);
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const tabs = [];
 const panels = [];
+
+if (!reducedMotion.matches && 'IntersectionObserver' in window) {
+  const reveal = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      entry.target.classList.add('is-revealed');
+      reveal.unobserve(entry.target);
+    }
+  }, { threshold: 0.15 });
+
+  document.querySelectorAll('[data-scroll-reveal]').forEach((element) => reveal.observe(element));
+}
 
 function refreshProgress() {
   const completed = dayPanels.querySelectorAll('input:checked').length;
@@ -115,8 +128,17 @@ days.forEach((day, index) => {
     checkbox.type = 'checkbox';
     checkbox.checked = checkedStops.has(key);
     checkbox.addEventListener('change', () => {
-      if (checkbox.checked) checkedStops.add(key);
-      else checkedStops.delete(key);
+      if (checkbox.checked) {
+        checkedStops.add(key);
+        if (!reducedMotion.matches) {
+          checkbox.animate?.(
+            [{ scale: 0.88 }, { scale: 1.16, offset: 0.56 }, { scale: 1 }],
+            { duration: 260, easing: 'ease-out' }
+          );
+        }
+      } else {
+        checkedStops.delete(key);
+      }
       try {
         localStorage.setItem(checklistKey, JSON.stringify([...checkedStops]));
       } catch {
