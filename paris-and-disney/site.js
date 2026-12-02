@@ -73,6 +73,8 @@ function createStop(day, [title, description, time, link], index) {
   if (link) {
     const anchor = element('a', 'stop-link', link.label);
     anchor.href = link.url;
+    anchor.target = '_blank';
+    anchor.rel = 'noopener';
     body.append(anchor);
   }
   row.append(checkbox, body);

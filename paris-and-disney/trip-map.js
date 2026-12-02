@@ -27,6 +27,8 @@ function node(tag, className, text) {
 function link(text, url) {
   const anchor = node('a', '', text);
   anchor.href = url;
+  anchor.target = '_blank';
+  anchor.rel = 'noopener';
   return anchor;
 }
 
@@ -128,7 +130,7 @@ function showMap() {
   map.attributionControl.setPrefix(false);
   const tiles = leaflet.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
     maxZoom: 19,
-    attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+    attribution: '© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'
   });
   let baseMapLoaded = false;
   tiles.on('tileload', () => {

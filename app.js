@@ -159,6 +159,8 @@ days.forEach((day, index) => {
     if (link) {
       const anchor = make('a', 'stop-link', link.label);
       anchor.href = link.url;
+      anchor.target = '_blank';
+      anchor.rel = 'noopener';
       row.append(anchor);
     }
     list.append(row);
