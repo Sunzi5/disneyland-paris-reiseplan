@@ -3,7 +3,7 @@ import { mapForDay } from './map-data.js';
 import { flights } from './flight-data.mjs';
 
 const icons = {
-  plane: '<path d="M17 21v-8l-5-8-5 8v8l5-3 5 3Z"/><path d="M7 14 2 17v-3l5-4m10 4 5 3v-3l-5-4M12 5V2"/>',
+  plane: '<path fill="currentColor" stroke="none" transform="rotate(42 12 12)" d="M12 2c1 0 1.65 1 1.65 2.45v4.72L22 14v2.45l-8.35-2.7v4.12l2.9 2.05v1.85L12 20.25l-4.55 1.52v-1.85l2.9-2.05v-4.12L2 16.45V14l8.35-4.83V4.45C10.35 3 11 2 12 2Z"/>',
   pin: '<path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/>',
   sparkles: '<path d="M10 2l2.2 6.8L19 11l-6.8 2.2L10 20l-2.2-6.8L1 11l6.8-2.2L10 2Zm9 14v6m-3-3h6m-3-16v4m-2-2h4"/>',
   search: '<circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/>'
