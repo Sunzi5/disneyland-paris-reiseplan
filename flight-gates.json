@@ -1,16 +1,10 @@
 {
-  "checkedAt": "2026-12-02T20:29:05.256Z",
-  "sourceUpdatedAt": "2026-12-02T20:26:03.400Z",
+  "checkedAt": "2026-12-02T20:56:14.038Z",
+  "sourceUpdatedAt": "2026-12-02T20:54:03.399Z",
   "flights": [
     {
       "number": "AF1139",
       "date": "2027-01-06",
-      "state": "upcoming",
-      "gate": null
-    },
-    {
-      "number": "AF1239",
-      "date": "2027-01-10",
       "state": "upcoming",
       "gate": null
     }
