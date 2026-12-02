@@ -6,4 +6,4 @@ Ein interaktiver Reiseplan für Disneyland Paris und Paris vom 6. bis 10. Januar
 - `app.js` steuert Tagesauswahl, Checkliste, Filter und Suche. Der Fortschritt wird im jeweiligen Browser gespeichert.
 - `styles.css` enthält das responsive Layout.
 
-Das Schlossfoto stammt aus der bereitgestellten Reiseplanung. Die Schrift [Waltograph](https://mickeyavenue.com/fonts/waltograph/) von Justin Callaghan wird für die Überschriften verwendet. Die zugehörigen Lizenz- und Begleittexte liegen in `assets/`.
+Das Titelbild mit dem Dornröschenschloss und dem Eiffelturm wurde für diese Seite generiert. Die Schrift [Waltograph](https://mickeyavenue.com/fonts/waltograph/) von Justin Callaghan wird für die Überschriften verwendet. Die zugehörigen Lizenz- und Begleittexte liegen in `assets/`.

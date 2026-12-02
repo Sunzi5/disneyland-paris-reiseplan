@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="./vendor/leaflet/leaflet.css">
   <link rel="stylesheet" href="./styles.css">
   <script type="module" src="./app.js"></script>
+  <script type="module" src="./hero-motion.js"></script>
   <script defer src="./vendor/leaflet/leaflet.js"></script>
   <script type="module" src="./trip-map.js"></script>
   <script type="module" src="./flight-status.js"></script>
@@ -36,13 +37,20 @@
       <div class="hero-copy">
         <p class="trip-date"><span aria-hidden="true">✦</span> 6.–10. Januar 2027</p>
         <h1 class="script" id="hero-title">Disneyland <span>Paris</span></h1>
-        <p class="hero-description">5 Tage zwischen den Disney Parks und Paris.</p>
-        <a class="hero-link" href="#reiseplan">Reiseplan ansehen</a>
+        <div class="hero-actions">
+          <p class="hero-description">5 Tage zwischen den Disney Parks und Paris.</p>
+          <a class="hero-link" href="#reiseplan">Reiseplan ansehen</a>
+        </div>
       </div>
-      <figure class="hero-image">
-        <img src="./assets/castle.jpg" width="570" height="570" alt="Dornröschenschloss mit rosa Türmen unter blauem Himmel" fetchpriority="high">
-        <span class="hero-glints" aria-hidden="true"></span>
-      </figure>
+      <div class="hero-scroll">
+        <figure class="hero-image">
+          <img src="./assets/disneyland-paris-hero.webp" width="1536" height="1024" alt="Dornröschenschloss im Vordergrund und der Eiffelturm unter blauem Himmel" fetchpriority="high">
+          <span class="hero-orbit" aria-hidden="true">
+            <span class="hero-trail"></span>
+            <span class="hero-star"></span>
+          </span>
+        </figure>
+      </div>
     </section>
 
     <div class="travel" aria-label="Reisedaten">
