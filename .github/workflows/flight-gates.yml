@@ -35,8 +35,9 @@ jobs:
           worktree="$RUNNER_TEMP/flight-gates"
           git worktree add --detach "$worktree" HEAD
           if git ls-remote --exit-code origin "refs/heads/$branch" >/dev/null; then
-            git fetch --no-tags origin "refs/heads/$branch"
-            git -C "$worktree" switch --detach FETCH_HEAD
+            remote_ref="refs/remotes/origin/$branch"
+            git fetch --no-tags origin "refs/heads/$branch:$remote_ref"
+            git -C "$worktree" switch --detach "$remote_ref"
           else
             git -C "$worktree" switch --orphan "$branch"
           fi
