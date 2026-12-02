@@ -1,6 +1,6 @@
 import { areas, days } from './itinerary.js';
-import { mapForDay } from './paris-and-disney/map-data.js';
-import { flights } from './paris-and-disney/flight-data.mjs';
+import { mapForDay } from './map-data.js';
+import { flights } from './flight-data.mjs';
 
 const icons = {
   plane: '<path d="M17 21v-8l-5-8-5 8v8l5-3 5 3Z"/><path d="M7 14 2 17v-3l5-4m10 4 5 3v-3l-5-4M12 5V2"/>',

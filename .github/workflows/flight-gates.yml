@@ -7,7 +7,7 @@ on:
     paths:
       - .github/workflows/flight-gates.yml
       - .github/scripts/update-flight-gates.mjs
-      - paris-and-disney/flight-data.mjs
+      - flight-data.mjs
   schedule:
     # UTC, every 10 minutes during the Vienna departure window in January.
     - cron: '2-59/10 9-23 5 1 *'

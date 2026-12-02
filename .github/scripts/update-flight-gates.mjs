@@ -1,6 +1,6 @@
 import { writeFile } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
-import { airportFeed, flights, gateWindow } from '../../paris-and-disney/flight-data.mjs';
+import { airportFeed, flights, gateWindow } from '../../flight-data.mjs';
 
 const viennaOffset = new Intl.DateTimeFormat('en', { timeZone: 'Europe/Vienna', timeZoneName: 'longOffset' });
 const viennaDepartures = flights.filter((flight) => flight.from.code === 'VIE');
