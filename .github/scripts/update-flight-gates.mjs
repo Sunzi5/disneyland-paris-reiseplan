@@ -2,8 +2,13 @@ import { writeFile } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
 import { airportFeed, flights, gateWindow } from '../../paris-and-disney/flight-data.mjs';
 
+const viennaOffset = new Intl.DateTimeFormat('en', { timeZone: 'Europe/Vienna', timeZoneName: 'longOffset' });
+
 export function gateSnapshot(monitor, now) {
-  const sourceUpdated = Date.parse(monitor?.sendDate);
+  const timestamp = monitor?.sendDate;
+  const isLocal = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?$/.test(timestamp);
+  const offset = viennaOffset.formatToParts(now).find(({ type }) => type === 'timeZoneName').value.slice(3);
+  const sourceUpdated = Date.parse(isLocal ? `${timestamp}${offset}` : timestamp);
   if (!Array.isArray(monitor?.departure) || !Number.isFinite(sourceUpdated)
       || sourceUpdated < now - 20 * 60 * 1000 || sourceUpdated > now + 2 * 60 * 1000) {
     throw new Error('Vienna Airport departures data is missing or stale');
