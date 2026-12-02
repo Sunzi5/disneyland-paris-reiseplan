@@ -286,8 +286,8 @@ button { cursor: pointer; }
 .gate-refresh { padding: 6px 8px; border: 1px solid #d5bdc7; border-radius: 4px; background: var(--ivory); color: var(--wine); font-size: .8rem; font-weight: 710; }
 .gate-refresh:hover { background: var(--rose-paper); }
 .gate-refresh:disabled { opacity: .7; cursor: wait; }
-.flight-note { margin: 3px 0 10px; padding: 9px; border-radius: 3px; background: #f6ebe5; color: var(--ink); font-size: .88rem; line-height: 1.45; }
 .detail-link { display: inline-block; align-self: start; margin-top: auto; color: var(--wine); font-size: .88rem; font-weight: 700; text-underline-offset: 3px; }
+.gate-status-link { color: var(--wine); font-size: .88rem; font-weight: 700; text-underline-offset: 3px; }
 .flight-meta { margin: 13px 0 0; color: var(--muted); font-size: .88rem; line-height: 1.5; }
 .travel-links { display: flex; flex-wrap: wrap; gap: 7px 16px; list-style: none; padding: 0; margin: 12px 0 23px; color: var(--wine); font-size: .9rem; font-weight: 680; }
 .travel-links a { text-underline-offset: 3px; }

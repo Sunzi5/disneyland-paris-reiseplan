@@ -14,22 +14,40 @@ const cards = flights.map((flight) => {
   date.dateTime = flight.date;
   date.textContent = dateFormat.format(new Date(`${flight.date}T12:00:00+01:00`));
   card.querySelector('.flight-number').textContent = number;
+  for (const leg of card.querySelectorAll('[data-flight-leg]')) {
+    const airport = flight[leg.dataset.flightLeg];
+    const code = leg.querySelector('abbr');
+    leg.querySelector('[data-flight-city]').textContent = airport.city;
+    code.title = airport.name;
+    code.textContent = airport.code;
+    leg.querySelector('small').textContent = `Terminal ${airport.terminal}`;
+  }
   for (const time of card.querySelectorAll('[data-flight-time]')) {
     const value = flight[time.dataset.flightTime];
     time.dateTime = `${flight.date}T${value}:00+01:00`;
     time.textContent = value;
   }
   card.querySelector('[data-flight-duration]').textContent = `${flight.duration} · Direktflug`;
+  card.querySelector('[data-check-in-label]').textContent = `Check-in ${flight.from.city}`;
+  card.querySelector('[data-check-in]').textContent = flight.checkIn;
   const schedule = card.querySelector('.detail-link');
-  schedule.href = `https://www.flight.info/${flight.number}`;
+  schedule.href = flight.scheduleUrl;
   schedule.textContent = `Flugplan ${number}`;
+  card.querySelector('[data-gate-label]').textContent = `Abfluggate in ${flight.from.city}`;
   const refresh = card.querySelector('.gate-refresh');
-  refresh.setAttribute('aria-label', `Gate für ${number} jetzt prüfen`);
-  refresh.addEventListener('click', refreshGates);
+  const value = card.querySelector('.gate-value');
+  if (flight.gateStatusUrl) {
+    const statusLink = card.querySelector('.gate-status-link');
+    statusLink.href = flight.gateStatusUrl;
+    statusLink.textContent = `Gate bei Air France prüfen (${number})`;
+    statusLink.hidden = false;
+    value.remove();
+  } else {
+    refresh.setAttribute('aria-label', `Gate für ${number} jetzt prüfen`);
+    refresh.addEventListener('click', refreshGates);
+  }
   grid.append(card);
-  return {
-    flight, refresh, value: card.querySelector('.gate-value'), checked: card.querySelector('.gate-checked')
-  };
+  return { flight, refresh, value, checked: card.querySelector('.gate-checked') };
 });
 
 function showGate(card, message, checkedAt) {
@@ -46,6 +64,7 @@ async function refreshGates() {
   const now = Date.now();
   const active = [];
   for (const card of cards) {
+    if (card.flight.gateStatusUrl) continue;
     const state = gateWindow(card.flight, now);
     card.refresh.hidden = state !== 'active';
     if (state === 'active') active.push(card);

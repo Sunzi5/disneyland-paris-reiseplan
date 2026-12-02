@@ -3,6 +3,7 @@ import { pathToFileURL } from 'node:url';
 import { airportFeed, flights, gateWindow } from '../../paris-and-disney/flight-data.mjs';
 
 const viennaOffset = new Intl.DateTimeFormat('en', { timeZone: 'Europe/Vienna', timeZoneName: 'longOffset' });
+const viennaDepartures = flights.filter((flight) => flight.from.code === 'VIE');
 
 export function gateSnapshot(monitor, now) {
   const timestamp = monitor?.sendDate;
@@ -17,14 +18,14 @@ export function gateSnapshot(monitor, now) {
   return {
     checkedAt: new Date(now).toISOString(),
     sourceUpdatedAt: new Date(sourceUpdated).toISOString(),
-    flights: flights.map((flight) => {
+    flights: viennaDepartures.map((flight) => {
       const { number, date } = flight;
       const state = gateWindow(flight, now);
       if (state !== 'active') return { number, date, state, gate: null };
       const departure = monitor.departure.find((row) =>
         row.fn?.replace(/\s/g, '') === number &&
         row.schedule?.startsWith(`${date}T`) &&
-        row.destinations?.some((destination) => destination.iataCode === 'CDG')
+        row.destinations?.some((destination) => destination.iataCode === flight.to.code)
       );
       if (!departure) return { number, date, state: 'not-listed', gate: null };
       const gate = departure.gate?.trim().toUpperCase();
@@ -38,7 +39,7 @@ export function gateSnapshot(monitor, now) {
 
 async function run() {
   const now = Date.now();
-  if (process.env.GITHUB_EVENT_NAME === 'schedule' && !flights.some((flight) => gateWindow(flight, now) === 'active')) {
+  if (process.env.GITHUB_EVENT_NAME === 'schedule' && !viennaDepartures.some((flight) => gateWindow(flight, now) === 'active')) {
     console.log('Outside the gate monitoring windows.');
     return;
   }

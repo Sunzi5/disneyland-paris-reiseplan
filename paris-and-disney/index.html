@@ -163,20 +163,21 @@
             <span class="flight-number"></span>
           </div>
           <div class="flight-legs">
-            <div><p>Wien <abbr title="Flughafen Wien-Schwechat">VIE</abbr></p><time data-flight-time="departure"></time><small>Terminal 1</small></div>
+            <div data-flight-leg="from"><p><span data-flight-city></span> <abbr></abbr></p><time data-flight-time="departure"></time><small></small></div>
             <svg class="icon" aria-label="nach" role="img"><use href="#icon-plane"/></svg>
-            <div><p>Paris <abbr title="Paris–Charles de Gaulle">CDG</abbr></p><time data-flight-time="arrival"></time><small>Terminal 2F</small></div>
+            <div data-flight-leg="to"><p><span data-flight-city></span> <abbr></abbr></p><time data-flight-time="arrival"></time><small></small></div>
           </div>
           <dl class="flight-details">
             <div><dt>Fluggesellschaft</dt><dd>Air France</dd></div>
             <div><dt>Flugzeugtyp</dt><dd>Airbus A220-300 laut Flugplan</dd></div>
             <div><dt>Dauer</dt><dd data-flight-duration></dd></div>
-            <div><dt>Check-in Wien</dt><dd>Derzeit Schalter 151–162</dd></div>
+            <div><dt data-check-in-label></dt><dd data-check-in></dd></div>
           </dl>
           <div class="flight-gate">
             <div>
-              <p class="eyebrow">Abfluggate in Wien</p>
+              <p class="eyebrow" data-gate-label></p>
               <output class="gate-value">Gate wird vor dem Abflug geprüft</output>
+              <a class="gate-status-link" hidden></a>
               <small class="gate-checked" hidden></small>
             </div>
             <button type="button" class="gate-refresh" hidden>Jetzt prüfen</button>
@@ -184,8 +185,7 @@
           <a class="detail-link"></a>
         </article>
       </template>
-      <p class="flight-note">AF 1139 und AF 1239 fliegen beide von Wien nach Paris. Die Flugnummer für die Rückreise von Paris nach Wien ist noch offen.</p>
-      <p class="flight-meta">Flugplanzeiten in MEZ. Ab 26 Stunden vor Abflug wird die Wiener Abflugtafel im 10-Minuten-Takt abgefragt. Die geöffnete Seite aktualisiert die Anzeige alle 2 Minuten.</p>
+      <p class="flight-meta">Flugplanzeiten in MEZ. Für den Hinflug wird die Wiener Abflugtafel ab 26 Stunden vor Abflug alle 10 Minuten abgefragt. Die geöffnete Seite aktualisiert die Anzeige alle 2 Minuten.</p>
       <ul class="travel-links" aria-label="Flugstatus, Flugzeug und Flughafenpläne">
         <li><a href="https://viennaairport.com/departures">Live-Abflugtafel Wien</a></li>
         <li><a href="https://wwws.airfrance.at/en/flight-status">Air France Flugstatus</a></li>

@@ -9,11 +9,9 @@ on:
       - .github/scripts/update-flight-gates.mjs
       - paris-and-disney/flight-data.mjs
   schedule:
-    # UTC, every 10 minutes during the two departure windows in January.
+    # UTC, every 10 minutes during the Vienna departure window in January.
     - cron: '2-59/10 9-23 5 1 *'
     - cron: '2-59/10 0-15 6 1 *'
-    - cron: '2-59/10 3-23 9 1 *'
-    - cron: '2-59/10 0-9 10 1 *'
 
 permissions:
   contents: write

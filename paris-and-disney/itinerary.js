@@ -1,6 +1,6 @@
 import { flights } from './flight-data.mjs';
 
-const [initialFlight, secondFlight] = flights;
+const [initialFlight, returnFlight] = flights;
 
 // The itinerary follows the travel plan, with flight times from the published schedule.
 export const days = [
@@ -48,16 +48,16 @@ export const days = [
     ]
   },
   {
-    date: '10.01.', iso: '2027-01-10', weekday: 'Sonntag', title: 'Paris am Sonntag', icon: 'plane',
+    date: '10.01.', iso: '2027-01-10', weekday: 'Sonntag', title: 'Paris und Heimreise', icon: 'plane',
     stops: [
-      ['AF 1239 · Abflug Wien', 'Flugplan für Wien nach Paris · Terminal 1', secondFlight.departure],
-      ['AF 1239 · Ankunft Paris', 'Flugplan für Paris–Charles de Gaulle · Terminal 2F', secondFlight.arrival],
       ['Frühstück und Fahrt nach Paris', 'RER A ab Val d’Europe nach Châtelet–Les Halles. City Locker liegt in der 82 Rue des Gravilliers.', '', {
         label: 'City Locker Châtelet',
         url: 'https://www.citylocker.paris/en/luggage-storage-in-paris/2-chatelet-luggage-locker.html'
       }],
       ['Opéra Garnier und Galeries Lafayette', 'Bummeln, die Aussicht von der Dachterrasse genießen und Mittag essen. Eventuell weitere Stopps (Schneckenmarkt?).'],
-      ['Gepäck wieder abholen', 'Die Flugnummer für den Rückflug von Paris nach Wien ist noch offen.']
+      ['Gepäck wieder abholen', 'Ab Châtelet–Les Halles mit der RER B Richtung Aéroport Charles de Gaulle 2–TGV.'],
+      ['AF 1238 · Abflug Paris', `Paris–Charles de Gaulle · Terminal ${returnFlight.from.terminal}`, returnFlight.departure],
+      ['AF 1238 · Ankunft Wien', `Flughafen Wien-Schwechat · Terminal ${returnFlight.to.terminal}`, returnFlight.arrival]
     ]
   }
 ];
