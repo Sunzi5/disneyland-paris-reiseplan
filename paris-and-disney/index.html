@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#21172d">
+  <meta name="description" content="Der Reiseplan für Disneyland Paris und ein Wochenende in Paris vom 6. bis 10. Januar 2027.">
+  <title>Paris &amp; Disney · Reiseplan</title>
+  <link rel="icon" href="./assets/star.svg" type="image/svg+xml">
+  <link rel="preload" href="./assets/cormorant.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./site.js"></script>
+</head>
+<body id="anfang">
+  <a class="skip" href="#tagesplan">Zum Tagesplan springen</a>
+  <svg class="icon-library" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="icon-spark" viewBox="0 0 24 24"><path d="M12 1.5c1.7 6.3 4.2 8.8 10.5 10.5-6.3 1.7-8.8 4.2-10.5 10.5C10.3 16.2 7.8 13.7 1.5 12 7.8 10.3 10.3 7.8 12 1.5Z"/></symbol>
+    <symbol id="icon-arrow" viewBox="0 0 24 24"><path d="M4.5 12h14m-5-5 5 5-5 5"/></symbol>
+    <symbol id="icon-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 4.5 4.5"/></symbol>
+    <symbol id="icon-plane" viewBox="0 0 24 24"><path d="M22 2 9.5 14.5M22 2l-5 20-7.5-7.5L2 7l20-5Z"/></symbol>
+    <symbol id="icon-pin" viewBox="0 0 24 24"><path d="M19.5 10c0 4.4-7.5 10.5-7.5 10.5S4.5 14.4 4.5 10a7.5 7.5 0 1 1 15 0Z"/><circle cx="12" cy="10" r="2.4"/></symbol>
+    <symbol id="icon-return" viewBox="0 0 24 24"><path d="M5 10h10a4 4 0 0 1 0 8h-3M5 10l5-5m-5 5 5 5"/></symbol>
+    <symbol id="icon-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+  </svg>
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <a class="brand" href="#anfang">
+        <svg class="icon" aria-hidden="true"><use href="#icon-spark"/></svg>
+        Paris &amp; Disney
+      </a>
+      <nav aria-label="Hauptnavigation">
+        <a href="#tagesplan">Tagesplan</a>
+        <a href="#entdecken">Entdecken</a>
+        <a href="#reisedaten">Reisedaten</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow hero-date"><svg class="icon" aria-hidden="true"><use href="#icon-spark"/></svg> 6.–10. Januar 2027</p>
+          <h1 id="hero-title">Paris <span>&amp;</span> <em>Disney</em></h1>
+          <p class="hero-description">Zwei Disney Parks und ein Wochenende in Paris.</p>
+          <a class="primary-link" href="#tagesplan">
+            Tagesplan öffnen <svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg>
+          </a>
+        </div>
+        <div class="hero-art">
+          <img src="./assets/paris-disney-dusk.webp" alt="Illustration mit Eiffelturm und Märchenschloss in der Abenddämmerung" width="1440" height="960" fetchpriority="high">
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap section plan" id="tagesplan" aria-labelledby="plan-title">
+      <div class="section-top">
+        <div>
+          <h2 id="plan-title">Tagesplan</h2>
+          <p>5 Tage · 4 Nächte</p>
+        </div>
+        <div class="trip-progress" id="trip-progress" hidden>
+          <output id="progress-label" aria-live="polite"></output>
+          <progress id="progress-meter" aria-label="Fortschritt der Reisecheckliste"></progress>
+        </div>
+      </div>
+      <div class="day-layout">
+        <div class="date-rail" id="date-rail" role="tablist" aria-label="Reisetag"></div>
+        <article class="day-card" id="day-card" role="tabpanel" tabindex="0" hidden>
+          <header class="day-head">
+            <time class="eyebrow" id="day-date"></time>
+            <h3 id="day-title"></h3>
+          </header>
+          <ol class="timeline" id="timeline" role="list"></ol>
+          <nav class="step-nav" aria-label="Reisetag wechseln">
+            <button type="button" class="step-button" id="previous-day">
+              <svg class="icon backward" aria-hidden="true"><use href="#icon-arrow"/></svg>
+              <span></span>
+            </button>
+            <button type="button" class="step-button" id="next-day">
+              <span></span>
+              <svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg>
+            </button>
+          </nav>
+        </article>
+      </div>
+      <noscript><p>Aktiviere JavaScript, um den Tagesplan und die Attraktionen zu öffnen.</p></noscript>
+    </section>
+
+    <section class="discover" id="entdecken" aria-labelledby="discover-title">
+      <div class="wrap section">
+        <div class="section-top discover-top">
+          <div>
+            <h2 id="discover-title">Entdecken</h2>
+            <p>Attraktionen, Shows und Sehenswürdigkeiten</p>
+          </div>
+          <label class="search">
+            <svg class="icon" aria-hidden="true"><use href="#icon-search"/></svg>
+            <span class="sr-only">Programmpunkte suchen</span>
+            <input id="catalog-search" type="search" placeholder="Programmpunkte suchen">
+          </label>
+        </div>
+        <div class="area-filters" id="area-filters" role="group" aria-label="Bereich filtern"></div>
+        <p class="sr-only" id="results-status" role="status"></p>
+        <div class="catalog" id="catalog"></div>
+      </div>
+    </section>
+
+    <section class="wrap section logistics" id="reisedaten" aria-labelledby="logistics-title">
+      <div class="section-top">
+        <h2 id="logistics-title">Reisedaten</h2>
+      </div>
+      <div class="tickets">
+        <article class="ticket">
+          <svg class="icon ticket-icon" aria-hidden="true"><use href="#icon-plane"/></svg>
+          <h3 class="eyebrow">Hinflug · 6. Januar</h3>
+          <p>Wien <span aria-hidden="true">→</span><span class="sr-only">nach</span> Paris</p>
+          <span>VIE 12:55 · CDG 15:10</span>
+        </article>
+        <article class="ticket">
+          <svg class="icon ticket-icon" aria-hidden="true"><use href="#icon-pin"/></svg>
+          <h3 class="eyebrow">Unterkunft · 4 Nächte</h3>
+          <p><a href="https://www.booking.com/hotel/fr/cours-du-rhin-disneyland-bmyguest-serris.de.html">Disneyland Résidence Bmyguest</a></p>
+          <span>10 Cours du Rhin, 77700 Serris, Frankreich</span>
+        </article>
+        <article class="ticket">
+          <svg class="icon ticket-icon" aria-hidden="true"><use href="#icon-return"/></svg>
+          <h3 class="eyebrow">Rückflug · 10. Januar</h3>
+          <p>Paris <span aria-hidden="true">→</span><span class="sr-only">nach</span> Wien</p>
+          <span>CDG 20:55 · VIE 22:55</span>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <a class="brand" href="#anfang">
+        <svg class="icon" aria-hidden="true"><use href="#icon-spark"/></svg>
+        Paris &amp; Disney
+      </a>
+      <a class="to-top" href="#anfang">Nach oben <svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></a>
+    </div>
+  </footer>
+</body>
+</html>
