@@ -1,4 +1,4 @@
-import { areas, days } from './itinerary.js?v=4';
+import { areas, days } from './itinerary.js?v=5';
 import { mapForDay } from './map-data.js';
 import { flights } from './flight-data.mjs';
 
@@ -18,6 +18,40 @@ function make(tag, className = '', content = '') {
   node.className = className;
   node.textContent = content;
   return node;
+}
+
+function addressActions(name, address) {
+  const actions = make('div', 'stop-address-actions');
+  const copy = make('button', 'stop-address-action', 'Adresse kopieren');
+  const maps = make('a', 'stop-address-action', 'In Google Maps öffnen');
+  const status = make('span', 'stop-copy-status');
+  const text = address.textContent;
+
+  copy.type = 'button';
+  maps.href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${name}, ${text}`)}`;
+  maps.target = '_blank';
+  maps.rel = 'noopener';
+  status.setAttribute('role', 'status');
+
+  copy.addEventListener('click', async () => {
+    status.textContent = '';
+    try {
+      await navigator.clipboard.writeText(text);
+      status.textContent = 'Adresse kopiert.';
+    } catch {
+      const selection = window.getSelection();
+      if (selection) {
+        const range = document.createRange();
+        range.selectNodeContents(address);
+        selection.removeAllRanges();
+        selection.addRange(range);
+      }
+      status.textContent = 'Bitte kopiere die Adresse manuell.';
+    }
+  });
+
+  actions.append(copy, maps, status);
+  return actions;
 }
 
 const checklistKey = 'disneyland-paris-2027-checks';
@@ -123,7 +157,7 @@ days.forEach((day, index) => {
   header.append(emblem, title, mapLink);
 
   const list = make('ol', 'stops');
-  day.stops.forEach(([name, description, time, link]) => {
+  day.stops.forEach(([name, description, time, details]) => {
     const key = stopKey(day, name);
     const row = make('li', 'stop');
     const label = make('label', 'stop-label');
@@ -151,6 +185,8 @@ days.forEach((day, index) => {
     });
     const body = make('span', 'stop-body');
     body.append(make('span', 'stop-name', name));
+    const address = details?.address ? make('span', 'stop-address', details.address) : null;
+    if (address) body.append(address);
     if (description) body.append(make('span', 'stop-description', description));
     label.append(checkbox, body);
     row.append(label);
@@ -159,9 +195,10 @@ days.forEach((day, index) => {
       stamp.dateTime = time.slice(-5);
       row.append(stamp);
     }
-    if (link) {
-      const anchor = make('a', 'stop-link', link.label);
-      anchor.href = link.url;
+    if (address) row.append(addressActions(name, address));
+    if (details?.url) {
+      const anchor = make('a', 'stop-link', details.label);
+      anchor.href = details.url;
       anchor.target = '_blank';
       anchor.rel = 'noopener';
       row.append(anchor);
