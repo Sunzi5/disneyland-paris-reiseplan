@@ -1,13 +1,15 @@
 import { flights } from './flight-data.mjs';
 
 const [initialFlight, returnFlight] = flights;
+const linzDeparture = '09:00';
+export const tripStart = `${initialFlight.date}T${linzDeparture}:00+01:00`;
 
 // The itinerary follows the travel plan, with flight times from the published schedule.
 export const days = [
   {
-    date: '06.01.', iso: '2027-01-06', weekday: 'Mittwoch', title: 'Anreise', icon: 'plane',
+    date: '06.01.', iso: initialFlight.date, weekday: 'Mittwoch', title: 'Anreise', icon: 'plane',
     stops: [
-      ['Abfahrt Linz', '', '09:00'],
+      ['Abfahrt Linz', '', linzDeparture],
       ['Abflug Wien', 'Air France AF 1139 · Terminal 1', initialFlight.departure],
       ['Ankunft Paris Charles de Gaulle', 'Flughafen CDG · Terminal 2F', initialFlight.arrival],
       ['Fahrt zur Unterkunft', 'Direkt per TGV ab CDG 2 bis Marne-la-Vallée–Chessy ist eine Option. Von dort weiter nach Serris. Shuttle oder Taxi sind Alternativen.'],

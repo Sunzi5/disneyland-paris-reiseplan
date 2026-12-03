@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="./styles.css">
   <script type="module" src="./app.js"></script>
   <script type="module" src="./hero-motion.js"></script>
+  <script type="module" src="./trip-countdown.js"></script>
   <script defer src="./vendor/leaflet/leaflet.js"></script>
   <script type="module" src="./trip-map.js"></script>
   <script type="module" src="./flight-status.js"></script>
@@ -35,7 +36,16 @@
   <main class="shell">
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <p class="trip-date"><span aria-hidden="true">✦</span> 6.–10. Januar 2027</p>
+        <div class="hero-meta">
+          <p class="trip-date"><span aria-hidden="true">✦</span> 6.–10. Januar 2027</p>
+          <p class="trip-countdown" id="trip-countdown" hidden>
+            <span id="countdown-label">Abreise in</span>
+            <span role="timer" aria-labelledby="countdown-label">
+              <strong id="countdown-digits" aria-hidden="true"></strong>
+              <span class="sr-only" id="countdown-readable"></span>
+            </span>
+          </p>
+        </div>
         <h1 class="script" id="hero-title">Disneyland <span>Paris</span></h1>
         <div class="hero-actions">
           <p class="hero-description">5 Tage zwischen den Disney Parks und Paris.</p>
