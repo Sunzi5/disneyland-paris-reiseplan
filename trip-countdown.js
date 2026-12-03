@@ -1,9 +1,10 @@
-import { tripStart } from './itinerary.js';
+import { tripStart } from './itinerary.js?v=3';
 
 const departure = Date.parse(tripStart);
 const countdown = document.querySelector('#trip-countdown');
 const label = countdown.querySelector('#countdown-label');
 const timer = countdown.querySelector('#countdown-timer');
+const departureNote = countdown.querySelector('#countdown-departure');
 const values = timer.querySelectorAll('[data-countdown-value]');
 const readable = countdown.querySelector('#countdown-readable');
 
@@ -31,5 +32,8 @@ function updateCountdown() {
   window.setTimeout(updateCountdown, remaining % 1000 || 1000);
 }
 
+label.textContent = 'Abreise in';
+timer.hidden = false;
 updateCountdown();
+if (departureNote) departureNote.hidden = true;
 countdown.hidden = false;

@@ -8,10 +8,10 @@
   <title>Disneyland Paris · Reiseplan</title>
   <link rel="preload" href="./assets/waltograph.otf" as="font" type="font/otf" crossorigin>
   <link rel="stylesheet" href="./vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./styles.css?v=3">
   <script type="module" src="./app.js"></script>
   <script type="module" src="./hero-motion.js"></script>
-  <script type="module" src="./trip-countdown.js"></script>
+  <script type="module" src="./trip-countdown.js?v=3"></script>
   <script defer src="./vendor/leaflet/leaflet.js"></script>
   <script type="module" src="./trip-map.js"></script>
   <script type="module" src="./flight-status.js"></script>
@@ -39,14 +39,11 @@
         <div class="hero-intro">
           <p class="trip-date"><span aria-hidden="true">✦</span> 6.–10. Januar 2027</p>
           <h1 class="script" id="hero-title">Disneyland <span>Paris</span></h1>
-          <div class="hero-actions">
-            <p class="hero-description">5 Tage zwischen den Disney Parks und Paris.</p>
-            <a class="hero-link" href="#reiseplan">Reiseplan ansehen</a>
-          </div>
         </div>
-        <div class="trip-countdown" id="trip-countdown" hidden>
-          <h2 id="countdown-label">Abreise in</h2>
-          <div id="countdown-timer" role="timer" aria-labelledby="countdown-label">
+        <div class="trip-countdown" id="trip-countdown">
+          <h2 id="countdown-label">Abreise</h2>
+          <p class="countdown-departure" id="countdown-departure">6. Januar, 09:00 Uhr ab Linz</p>
+          <div id="countdown-timer" role="timer" aria-labelledby="countdown-label" hidden>
             <div class="countdown-values" aria-hidden="true">
               <span class="countdown-unit"><strong data-countdown-value></strong>Tage</span>
               <span class="countdown-unit"><strong data-countdown-value></strong>Stunden</span>
@@ -55,6 +52,10 @@
             </div>
             <span class="sr-only" id="countdown-readable"></span>
           </div>
+        </div>
+        <div class="hero-actions">
+          <p class="hero-description">5 Tage zwischen den Disney Parks und Paris.</p>
+          <a class="hero-link" href="#reiseplan">Reiseplan ansehen</a>
         </div>
       </div>
       <div class="hero-scroll">
