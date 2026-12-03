@@ -20,6 +20,8 @@ function directions(mode, origin, destination, waypoints = []) {
   return url.href;
 }
 
+export const saturdayOverviewUrl = 'https://www.google.com/maps/d/viewer?mid=1BrDV89fSffl0bulvrdyas8CE3V6qVyc';
+
 export const saturdayRoutes = [
   ['Unterkunft bis Val d’Europe', 'Zu Fuß', directions('walking', home, valDEurope)],
   ['Val d’Europe bis Charles de Gaulle–Étoile', 'RER A', directions('transit', valDEurope, etoile)],

@@ -240,6 +240,20 @@ img, svg { display: block; }
 }
 .day-map-link:hover { text-decoration: underline; text-underline-offset: 3px; }
 .day-route { padding: 12px 24px; border-bottom: 1px solid var(--border); background: #f7fbff; }
+.day-route-overview {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  background: var(--blue);
+  color: white;
+  font-weight: 680;
+  text-decoration: none;
+}
+.day-route-overview:hover { background: var(--navy); }
+.day-route-access { display: block; margin-top: 5px; color: var(--muted); font-size: .88rem; }
+.day-route-details { margin-top: 12px; }
 .day-route summary { width: fit-content; color: var(--navy); font-weight: 720; cursor: pointer; }
 .day-route-legs {
   display: grid;

@@ -1,7 +1,7 @@
 import { areas, days } from './itinerary.js?v=5';
 import { mapForDay } from './map-data.js';
 import { flights } from './flight-data.mjs';
-import { saturdayRoutes } from './saturday-route.js';
+import { saturdayOverviewUrl, saturdayRoutes } from './saturday-route.js?v=7';
 
 const icons = {
   plane: '<path fill="currentColor" stroke="none" transform="rotate(42 12 12)" d="M12 2c1 0 1.65 1 1.65 2.45v4.72L22 14v2.45l-8.35-2.7v4.12l2.9 2.05v1.85L12 20.25l-4.55 1.52v-1.85l2.9-2.05v-4.12L2 16.45V14l8.35-4.83V4.45C10.35 3 11 2 12 2Z"/>',
@@ -56,7 +56,13 @@ function addressActions(name, address) {
 }
 
 function saturdayRouteList() {
-  const routes = make('details', 'day-route');
+  const section = make('div', 'day-route');
+  const overview = make('a', 'day-route-overview', 'Gesamte Route in Google My Maps öffnen');
+  overview.href = saturdayOverviewUrl;
+  overview.target = '_blank';
+  overview.rel = 'noopener';
+  const access = make('span', 'day-route-access', 'Anmeldung mit dem Google-Konto des Karteninhabers erforderlich.');
+  const routes = make('details', 'day-route-details');
   const list = make('ol', 'day-route-legs');
 
   for (const [label, description, url] of saturdayRoutes) {
@@ -69,8 +75,9 @@ function saturdayRouteList() {
     list.append(row);
   }
 
-  routes.append(make('summary', '', 'Samstagsroute in Google Maps'), list);
-  return routes;
+  routes.append(make('summary', '', 'Einzelne Etappen in Google Maps'), list);
+  section.append(overview, access, routes);
+  return section;
 }
 
 const checklistKey = 'disneyland-paris-2027-checks';
