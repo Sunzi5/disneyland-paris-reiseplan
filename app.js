@@ -1,4 +1,4 @@
-import { areas, days } from './itinerary.js';
+import { areas, days } from './itinerary.js?v=4';
 import { mapForDay } from './map-data.js';
 import { flights } from './flight-data.mjs';
 
@@ -22,7 +22,10 @@ function make(tag, className = '', content = '') {
 
 const checklistKey = 'disneyland-paris-2027-checks';
 const stopKey = (day, name) => `${day.iso}:${name}`;
-const previousSunday = ['Frühstück und Fahrt nach Paris', 'Opéra Garnier und Galeries Lafayette'];
+const previousStopOrder = {
+  '2027-01-06': ['Abfahrt Linz', 'Abflug Wien', 'Ankunft Paris Charles de Gaulle', 'Fahrt zur Unterkunft', 'Abend in Disney Village'],
+  '2027-01-10': ['Frühstück und Fahrt nach Paris', 'Opéra Garnier und Galeries Lafayette']
+};
 
 function readChecks() {
   try {
@@ -32,7 +35,7 @@ function readChecks() {
     for (const day of days) {
       for (const [index, [name]] of day.stops.entries()) {
         const key = stopKey(day, name);
-        const previousIndex = day.iso === '2027-01-10' ? previousSunday.indexOf(name) : index;
+        const previousIndex = previousStopOrder[day.iso]?.indexOf(name) ?? index;
         if (saved.has(key) || (previousIndex >= 0 && saved.has(`${day.iso}/${previousIndex}`))) {
           migrated.add(key);
         }

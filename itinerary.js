@@ -10,6 +10,10 @@ export const days = [
     date: '06.01.', iso: initialFlight.date, weekday: 'Mittwoch', title: 'Anreise', icon: 'plane',
     stops: [
       ['Abfahrt Linz', '', linzDeparture],
+      ['Mazur-Parkplatz', 'Hainburger Bundesstraße 143, 2320 Schwechat. Anschließend mit dem Mazur-Shuttle zum Terminal.', '', {
+        label: 'Anfahrt zum Mazur-Parkplatz',
+        url: 'https://mazur-parken.at/?page_id=3#anfahrt'
+      }],
       ['Abflug Wien', 'Air France AF 1139 · Terminal 1', initialFlight.departure],
       ['Ankunft Paris Charles de Gaulle', 'Flughafen CDG · Terminal 2F', initialFlight.arrival],
       ['Fahrt zur Unterkunft', 'Direkt per TGV ab CDG 2 bis Marne-la-Vallée–Chessy ist eine Option. Von dort weiter nach Serris. Shuttle oder Taxi sind Alternativen.'],
