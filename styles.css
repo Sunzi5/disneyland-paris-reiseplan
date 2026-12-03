@@ -239,6 +239,20 @@ img, svg { display: block; }
   white-space: nowrap;
 }
 .day-map-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+.day-route { padding: 12px 24px; border-bottom: 1px solid var(--border); background: #f7fbff; }
+.day-route summary { width: fit-content; color: var(--navy); font-weight: 720; cursor: pointer; }
+.day-route-legs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr));
+  gap: 8px 26px;
+  margin: 12px 0 0;
+  padding-left: 24px;
+}
+.day-route-legs li { padding: 6px 0; }
+.day-route-legs li::marker { color: var(--blue); font-weight: 650; }
+.day-route-legs a { color: var(--navy); font-weight: 680; text-underline-offset: 3px; }
+.day-route-legs a:hover { color: var(--blue); }
+.day-route-legs span { display: block; margin-top: 3px; color: var(--muted); font-size: .88rem; line-height: 1.4; }
 .stops { margin: 0; padding: 0; list-style: none; }
 .stop {
   display: grid;
@@ -513,6 +527,7 @@ img, svg { display: block; }
   .day-header { flex-wrap: wrap; padding: 14px; }
   .day-header > div { flex: 1; min-width: calc(100% - 58px); }
   .day-map-link { margin-left: 58px; }
+  .day-route { padding-inline: 14px; }
   .stop { padding: 12px 14px; gap: 2px 7px; }
   .stop-label { gap: 9px; }
   .stop-link, .stop-address-actions { margin-left: 29px; }

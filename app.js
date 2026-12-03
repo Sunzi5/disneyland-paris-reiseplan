@@ -1,6 +1,7 @@
 import { areas, days } from './itinerary.js?v=5';
 import { mapForDay } from './map-data.js';
 import { flights } from './flight-data.mjs';
+import { saturdayRoutes } from './saturday-route.js';
 
 const icons = {
   plane: '<path fill="currentColor" stroke="none" transform="rotate(42 12 12)" d="M12 2c1 0 1.65 1 1.65 2.45v4.72L22 14v2.45l-8.35-2.7v4.12l2.9 2.05v1.85L12 20.25l-4.55 1.52v-1.85l2.9-2.05v-4.12L2 16.45V14l8.35-4.83V4.45C10.35 3 11 2 12 2Z"/>',
@@ -52,6 +53,24 @@ function addressActions(name, address) {
 
   actions.append(copy, maps, status);
   return actions;
+}
+
+function saturdayRouteList() {
+  const routes = make('details', 'day-route');
+  const list = make('ol', 'day-route-legs');
+
+  for (const [label, description, url] of saturdayRoutes) {
+    const row = make('li');
+    const anchor = make('a', '', label);
+    anchor.href = url;
+    anchor.target = '_blank';
+    anchor.rel = 'noopener';
+    row.append(anchor, make('span', '', description));
+    list.append(row);
+  }
+
+  routes.append(make('summary', '', 'Samstagsroute in Google Maps'), list);
+  return routes;
 }
 
 const checklistKey = 'disneyland-paris-2027-checks';
@@ -206,7 +225,9 @@ days.forEach((day, index) => {
     list.append(row);
   });
 
-  panel.append(header, list);
+  panel.append(header);
+  if (mapLink.dataset.mapView === 'paris-saturday') panel.append(saturdayRouteList());
+  panel.append(list);
   panels.push(panel);
   dayPanels.append(panel);
 });
@@ -225,7 +246,8 @@ dayTabs.addEventListener('keydown', (event) => {
   activateDay(destinations[event.key], true);
 });
 
-activateDay(0);
+const linkedDay = new URLSearchParams(location.search).get('day');
+activateDay(Math.max(0, days.findIndex((day) => day.iso === linkedDay)));
 refreshProgress();
 
 const programFilters = document.querySelector('#program-filters');
