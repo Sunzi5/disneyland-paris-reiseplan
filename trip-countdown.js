@@ -3,7 +3,8 @@ import { tripStart } from './itinerary.js';
 const departure = Date.parse(tripStart);
 const countdown = document.querySelector('#trip-countdown');
 const label = countdown.querySelector('#countdown-label');
-const digits = countdown.querySelector('#countdown-digits');
+const timer = countdown.querySelector('#countdown-timer');
+const values = timer.querySelectorAll('[data-countdown-value]');
 const readable = countdown.querySelector('#countdown-readable');
 
 const pad = (value) => String(value).padStart(2, '0');
@@ -12,7 +13,7 @@ function updateCountdown() {
   const remaining = departure - Date.now();
   if (remaining <= 0) {
     label.textContent = 'Die Reise hat begonnen';
-    digits.parentElement.hidden = true;
+    timer.hidden = true;
     return;
   }
 
@@ -23,7 +24,8 @@ function updateCountdown() {
   const seconds = totalSeconds % 60;
   const dayText = `${days} ${days === 1 ? 'Tag' : 'Tage'}`;
 
-  digits.textContent = `${dayText} · ${pad(hours)}:${pad(minutes)}:${pad(seconds)}`;
+  const formatted = [days, hours, minutes, seconds].map(pad);
+  values.forEach((value, index) => { value.textContent = formatted[index]; });
   readable.textContent = `${dayText}, ${hours} ${hours === 1 ? 'Stunde' : 'Stunden'}, `
     + `${minutes} ${minutes === 1 ? 'Minute' : 'Minuten'} und ${seconds} ${seconds === 1 ? 'Sekunde' : 'Sekunden'}`;
   window.setTimeout(updateCountdown, remaining % 1000 || 1000);

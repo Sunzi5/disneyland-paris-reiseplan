@@ -36,20 +36,25 @@
   <main class="shell">
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <div class="hero-meta">
+        <div class="hero-intro">
           <p class="trip-date"><span aria-hidden="true">✦</span> 6.–10. Januar 2027</p>
-          <p class="trip-countdown" id="trip-countdown" hidden>
-            <span id="countdown-label">Abreise in</span>
-            <span role="timer" aria-labelledby="countdown-label">
-              <strong id="countdown-digits" aria-hidden="true"></strong>
-              <span class="sr-only" id="countdown-readable"></span>
-            </span>
-          </p>
+          <h1 class="script" id="hero-title">Disneyland <span>Paris</span></h1>
+          <div class="hero-actions">
+            <p class="hero-description">5 Tage zwischen den Disney Parks und Paris.</p>
+            <a class="hero-link" href="#reiseplan">Reiseplan ansehen</a>
+          </div>
         </div>
-        <h1 class="script" id="hero-title">Disneyland <span>Paris</span></h1>
-        <div class="hero-actions">
-          <p class="hero-description">5 Tage zwischen den Disney Parks und Paris.</p>
-          <a class="hero-link" href="#reiseplan">Reiseplan ansehen</a>
+        <div class="trip-countdown" id="trip-countdown" hidden>
+          <h2 id="countdown-label">Abreise in</h2>
+          <div id="countdown-timer" role="timer" aria-labelledby="countdown-label">
+            <div class="countdown-values" aria-hidden="true">
+              <span class="countdown-unit"><strong data-countdown-value></strong>Tage</span>
+              <span class="countdown-unit"><strong data-countdown-value></strong>Stunden</span>
+              <span class="countdown-unit"><strong data-countdown-value></strong>Minuten</span>
+              <span class="countdown-unit"><strong data-countdown-value></strong>Sekunden</span>
+            </div>
+            <span class="sr-only" id="countdown-readable"></span>
+          </div>
         </div>
       </div>
       <div class="hero-scroll">

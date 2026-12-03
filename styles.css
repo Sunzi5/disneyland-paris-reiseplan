@@ -73,43 +73,58 @@ img, svg { display: block; }
   margin-top: clamp(24px, 3.5vw, 42px);
 }
 .hero-copy {
+  display: grid;
+  justify-items: center;
+  gap: 20px;
   padding-bottom: clamp(22px, 3.2vw, 27px);
   color: var(--navy);
   text-align: center;
-}
-.hero-meta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 7px 16px;
-  min-height: 34px;
-  margin-bottom: 6px;
 }
 .trip-date {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  margin: 0;
+  margin: 0 0 6px;
   color: var(--blue);
   font-weight: 650;
   font-size: .9rem;
 }
 .trip-countdown {
-  display: inline-flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 2px 6px;
-  margin: 0;
-  padding: 6px 12px;
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  background: white;
-  color: var(--muted);
-  font-size: .875rem;
-  line-height: 1.4;
+  width: min(100%, 380px);
+  padding: clamp(14px, 2vw, 20px);
+  border-radius: 18px;
+  background: linear-gradient(135deg, var(--navy), var(--blue));
+  color: white;
+  box-shadow: 0 12px 28px #183d6226;
+  text-align: center;
 }
-.trip-countdown strong { color: var(--blue); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.trip-countdown h2 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+}
+.countdown-values {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(4px, 1.3vw, 8px);
+  margin-top: 10px;
+}
+.countdown-unit {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  padding: 8px 2px;
+  border-radius: 10px;
+  background: #ffffff14;
+  color: #e2effd;
+  font-size: clamp(.625rem, 2.45vw, .75rem);
+}
+.countdown-unit strong {
+  color: white;
+  font-size: clamp(1.65rem, 8.5vw, 2.5rem);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
 .hero h1 {
   margin: 0;
   font-size: clamp(2.5rem, 10.1vw, 7rem);
@@ -425,6 +440,19 @@ img, svg { display: block; }
 .footer-inner strong { color: var(--navy); }
 .footer-inner a { flex-shrink: 0; text-decoration: none; font-weight: 700; }
 
+@media (min-width: 901px) {
+  .hero-copy {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    justify-items: stretch;
+    gap: clamp(22px, 3vw, 42px);
+    text-align: left;
+  }
+  .hero h1 { font-size: clamp(2.5rem, 8.8vw, 7rem); }
+  .hero-actions { justify-content: flex-start; }
+  .trip-countdown { width: clamp(310px, 29vw, 368px); }
+}
+
 @media (max-width: 800px) {
   .shell { width: calc(100% - 40px); }
   .travel-card { padding: 14px; gap: 9px; }
@@ -490,9 +518,9 @@ img, svg { display: block; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .hero-copy > * { animation: rise-in .52s cubic-bezier(.22, 1, .36, 1) both; }
+  .hero-intro > *, .trip-countdown { animation: rise-in .52s cubic-bezier(.22, 1, .36, 1) both; }
   .hero-copy h1 { animation-delay: 70ms; }
-  .hero-actions { animation-delay: 140ms; }
+  .hero-actions, .trip-countdown { animation-delay: 140ms; }
   .hero-scroll.is-scroll-driven::after {
     display: block;
     height: clamp(84px, 22svh, 250px);
