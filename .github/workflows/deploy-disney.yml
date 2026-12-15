@@ -1,0 +1,72 @@
+name: Deploy Disneyland site
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: disney-site-production
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main' && github.repository == 'Sunzi5/disneyland-paris-reiseplan'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Get temporary AWS credentials
+        uses: aws-actions/configure-aws-credentials@v6.3.2
+        with:
+          aws-region: eu-central-1
+          role-to-assume: ${{ vars.DISNEY_ROLE_ARN }}
+      - name: Upload website files with explicit browser content types
+        env:
+          BUCKET: ${{ vars.DISNEY_BUCKET }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          : "${BUCKET:?Set the DISNEY_BUCKET repository variable}"
+          python3 - <<'PY'
+          import mimetypes, os, pathlib, subprocess
+          from concurrent.futures import ThreadPoolExecutor
+
+          # Only files intended for visitors belong in this list or the two public asset directories.
+          entries = [
+              "app.js", "flight-data.mjs", "flight-status.js", "hero-motion.js",
+              "itinerary.js", "map-data.js", "saturday-route.js", "styles.css",
+              "trip-countdown.js", "trip-map.js",
+          ]
+          for directory in ("assets", "vendor/leaflet"):
+              for item in sorted(pathlib.Path(directory).rglob("*")):
+                  if item.is_file() and not any(p.startswith(".") for p in item.parts):
+                      entries.append(item.as_posix())
+          for name in entries + ["index.html", "assets/disneyland-paris-hero.webp",
+                                 "assets/waltograph.otf", "vendor/leaflet/leaflet.js",
+                                 "vendor/leaflet/leaflet.css"]:
+              file = pathlib.Path(name)
+              if not file.is_file() or file.resolve() != file.absolute():
+                  raise SystemExit(f"Missing file or symlink: {name}")
+              if file.stat().st_size >= 10_000_000:
+                  raise SystemExit(f"File too large for this setup: {name}")
+          types = {
+              ".html": "text/html; charset=utf-8", ".css": "text/css; charset=utf-8",
+              ".js": "text/javascript; charset=utf-8", ".mjs": "text/javascript; charset=utf-8",
+              ".webp": "image/webp", ".otf": "font/otf", ".png": "image/png",
+          }
+          def upload(name):
+              content_type = types.get(pathlib.Path(name).suffix.lower()) or mimetypes.guess_type(name)[0] or "application/octet-stream"
+              subprocess.run(["aws", "s3api", "put-object", "--bucket", os.environ["BUCKET"],
+                              "--key", "site/" + name, "--body", name, "--content-type", content_type,
+                              "--cache-control", "no-cache", "--no-cli-pager"], check=True, stdout=subprocess.DEVNULL)
+              print("Uploaded", name)
+          with ThreadPoolExecutor(max_workers=4) as pool:
+              list(pool.map(upload, entries))
+          upload("index.html")
+          PY
